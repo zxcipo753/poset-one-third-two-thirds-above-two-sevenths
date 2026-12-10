@@ -1,0 +1,760 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.72in,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A balance bound above 2/7 for finite posets},
+  pdfauthor={Qian Peng and Peiwei Wu},pdflang={en},
+  pdfkeywords={finite posets, linear extensions, balance constant, 1/3-2/3 conjecture, order polytopes, Young diagrams}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem*{mainthm}{Main Theorem}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\htg}{\operatorname{ht}}
+\newcommand{\wdg}{\operatorname{wd}}
+\newcommand{\ext}{\mathcal E}
+\newcommand{\opoly}{\mathcal O}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\adj}{\lessdot_L}
+\newcommand{\word}[1]{[#1]}
+\newcommand{\dmax}{D_{\max}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\strict}{\mathrel{\prec}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\parindent}{1.2em}
+\setlength{\skip\footins}{17pt plus 3pt minus 1pt}
+
+\title{A balance bound above \(2/7\) for finite posets}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every finite poset that is not a chain has two elements for which each relative order occurs in more than \(28581/100000\) of its linear extensions. The bound exceeds \(2/7\). The proof follows expected ranks along the majority order. When a reversal across three positions interrupts the propagation, we sort the intervening word into two runs. The resulting fibers are indexed by Young diagrams. Their height distribution, combined with positive association on ideals preceding a fixed element, identifies a single pair that occurs often in both orders.
+\end{abstract}
+
+\section*{Introduction}
+A comparison of two elements \(x,y\) of a finite poset \(P\) divides its linear extensions into two classes. How large can one make the smaller class? Write \(\ext(P)\) for the set of linear extensions, \(E(P)=|\ext(P)|\) for its cardinality, and \(L\) for a uniform member of \(\ext(P)\). For \(|P|\ge2\) the balance constant is
+\[
+ \delta(P)=\max_{x\ne y}\min\{\PP(x<_L y),\PP(y<_L x)\}.
+\]
+Kislitsyn's \(1/3\)--\(2/3\) conjecture \cite{Kis} asks whether \(\delta(P)\ge1/3\) whenever \(P\) is not a chain. The disjoint union of a two-element chain and a singleton has exactly three extensions and attains \(1/3\). The question also arises in sorting with partial information \cite{Fred,Lin}. Linial proved the conjectured bound for orders of width two \cite{Lin}.
+
+Kahn and Saks \cite{KS} obtained the universal bound \(3/11\) by studying the distribution of the rank difference of two elements. Brightwell, Felsner and Trotter \cite[Theorem~1.3]{BFT} used joint gap information for three elements to obtain \((5-\sqrt5)/10\). Their bound is sharp in the class of thin countably infinite orders they consider. Brightwell \cite{Bri} surveys the classical results. In 2026 Aires, Chan, Pak and Panova obtained a positive absolute improvement on the infinite-order constant for finite posets.
+
+\begin{mainthm}
+For every finite poset \(P\) that is not a total order there exist \(x,y\in P\) such that
+\[
+ \min\{\PP(x<_L y),\PP(y<_L x)\}>\frac{28581}{100000}>\frac27 .
+\]
+\end{mainthm}
+
+\section*{Overview of the proof}
+There is a six-element poset containing a pair with mean rank difference \(1\) and minority probability \(3/11\) \cite[pp.~333--334]{BFT}. Thus even exact information about that mean can lead to the wrong pair. The classical three-element argument couples the two gaps around a middle element. Its infinite extremal example explains a further difficulty: inequalities that also hold in that example cannot by themselves force a finite poset past \((5-\sqrt5)/10\).
+
+Suppose every minority probability is at most \(a<1/3\). The majority comparisons order the elements \(v_1,\ldots,v_n\). Start at a rightmost maximum of the difference between expected rank and majority rank. A small loss in this displacement forces a particular three-element configuration: the outer elements are comparable and the middle one is incomparable with both. This configuration passes a lower bound on displacement to its right. A loss too large for a two-position step forces a reversal across three positions. It is here that the scale \(2/7\) enters our argument: the additional span \(7a/2-1\) demanded of a crossing vanishes at \(2/7\) and is positive above it.
+
+To analyze such a reversal, let \(x,y\) be its outer elements. A typical extension puts \(x\) before \(y\). Stably sorting the interval between them by membership in \(\downarrow y\) puts \(y\) immediately before \(x\). Over a fixed sorted word, each possible interleaving is a Young diagram; its height plus its width determines the original rank difference. Clipping at a \(4\times4\) square bounds both the total span and the number of interleavings that place \(x\) on either side of the third-row letter. For example, in the staircase \((3,2,1)\) this split is exactly five to nine. The third-row letter can vary from one sorted word to the next. Positive association on the lattice of ideals before the contracted block shows that either one letter occurs frequently there, or two distinct candidates force a larger span. Log-concavity of an order-polytope marginal bounds the mean size of the reversed gap and makes this alternative quantitative.
+
+A past crossing is thereby excluded. A future crossing allows a three-position step with a different displacement bound at the preceding position. Keeping both bounds in the induction permits it to advance until the next forced incomparability would lie in a chain. Sections~\ref{sec:pairs}--\ref{sec:young} develop the pair and fiber estimates, Sections~\ref{sec:windows}--\ref{sec:prop} carry out this propagation, and Section~\ref{sec:arith} gives the finite rational inequalities.
+
+\paragraph{Ranks and the majority order.}
+Fix \(a\) equal to \(28581/100000\) or \(1429/5000\), and assume \(\delta(P)\le a\). A directed triangle in the majority tournament would require at least one of its three minority comparisons in every extension, although their probabilities sum to at most \(3a<1\). Thus the tournament is transitive, and its order \(v_1,\ldots,v_n\) extends \(P\). Write \(\strict\) for strict poset order and \(x\parallel y\) for incomparability. We write \(x\adj y\) when \(x\) immediately precedes \(y\) in \(L\). A string \(xyz\) specifying a relative order means \(x<_L y<_L z\); brackets \(\word{xyz}\) specify the ordered block \(x\adj y\adj z\). Other strings follow the same convention.
+
+Work in the ordinal sum \(Q=C_5\oplus P\oplus C_{10}\). The additional bottom and top chains have indices \(-4,\ldots,0\) and \(n+1,\ldots,n+10\). Restriction to \(P\) is a bijection of extension sets. Index the positions \(\rk_L(v)\) in \(L\) from \(-4\) to \(n+10\), and put \(h(v)=\EE\rk_L(v)\). Define
+\[
+\begin{aligned}
+ d_i&=h(v_i)-i &&(-4\le i\le n+10),\\
+ p_i&=\PP(v_{i+1}<_L v_i),\qquad \delta_i=a-p_i &&(-4\le i\le n+9),\\
+ e_i&=d_i+p_{i-1}-p_i=d_i+\delta_i-\delta_{i-1} &&(-3\le i\le n+9).
+\end{aligned}
+\]
+All index sums over majority positions are restricted to this padded order. The displacements \(d_i\) vanish on the two chains. Counting inversions across a cut gives
+\[
+ \sum_{i\le j}d_i=\sum_{i\le j<k}\PP(v_k<_L v_i).
+\]
+Indeed, \(d_i\) counts expected inversions with later elements minus those with earlier ones. Some cut has positive sum, since an incomparable pair admits both relative orders. Thus \(M=\max_i d_i>0\). As \(d_n=-\sum_{i<n}\PP(v_n<_L v_i)\le0\), the rightmost maximum is at an index in \(\{1,\ldots,n-1\}\).
+
+\section{The rank difference of a pair}\label{sec:pairs}
+For an ordered incomparable pair \(x,y\) in any finite poset, set
+\[
+ D_{xy}=\rk_L(y)-\rk_L(x),\quad p=\PP(D_{xy}<0),\quad
+ c_m=\PP(D_{xy}=m),\quad b_m=\PP(D_{xy}=-m)\quad(m\ge1).
+\]
+Adjacent interchange gives \(c_1=b_1=:\beta>0\). To see positivity, contract \(x,y\) to one vertex. A cycle after contraction would give a strict path between them or a cycle before contraction. Expanding the vertex in either order in a linear extension gives the desired blocks. Put
+\[
+ s=1-\beta/p,\qquad N=\EE[(-D_{xy}-2)_+],\qquad
+ g=h(y)-h(x),\qquad t_+=\max(t,0).
+\]
+Thus \(0\le s<1\). On a majority edge \(v_i,v_{i+1}\) write \(s_i\) for this parameter if the elements are incomparable and put \(s_i=0\) if they are comparable.
+
+\begin{lemma}[Endpoints of an ideal]\label{lem:end}
+Let \(I\) be an ideal in a nonempty finite poset \(R\). The probabilities that the first and the last letter of a uniform extension lie in \(I\) are, respectively, at least and at most \(|I|/|R|\).
+\end{lemma}
+\begin{proof}
+It suffices to take \(I\) nonempty and proper. Write \(J=R\setminus I\). For any finite poset \(V\) let \(\opoly(V)\) consist of the points of \([0,1]^V\) satisfying \(t_u\le t_v\) when \(u\strict v\). The extension simplices have equal volume \(1/|V|!\) \cite{Sta}. Independent uniform points in \(\opoly(I)\) and \(\opoly(J)\), sorted together, therefore sample a uniform linear extension of the \emph{disjoint union} of \(I\) and \(J\). The two induced extensions interleave uniformly, so each endpoint lies in \(I\) with probability \(|I|/|R|\).
+
+Order the \(I\)-coordinates downwards and the \(J\)-coordinates upwards. The cross inequalities of \(R\) all read \(t_u\le t_v\) with \(u\in I,\ v\in J\). Their intersection is increasing in this mixed order, as is the event that the first letter lies in \(I\). The corresponding last-letter event is decreasing. On each uniform mesh the support is a distributive lattice under coordinatewise meets and joins, with constant weight. The FKG inequality \cite{FKG} gives the two correlation signs. The mesh sums converge to the integrals since the boundaries lie in finitely many hyperplanes. Conditioning on the cross inequalities, an event of positive volume, gives the uniform law on \(\opoly(R)\) and the asserted bounds.
+\end{proof}
+
+\begin{lemma}[Short gaps and tails]\label{lem:pair}
+For every ordered incomparable pair and every \(m\ge2\),
+\[
+ c_m\le c_{m-1}+c_{m+1},\qquad b_m\le b_{m-1}+b_{m+1},\qquad c_2+b_2\le2\beta .
+\]
+With \(b=2-s\), the following bounds also hold for every such pair:
+\begin{gather}
+ N\le ps^2/(1-s),\qquad \EE[(-D_{xy})_+]\le p^2/\beta, \label{eq:negative}\\
+ c_m\le \beta b^{m-1}\quad(m\ge1),\qquad
+ \PP(D_{xy}>m)\ge1-pb^m\quad(m\ge0),\label{eq:positive}\\
+ \PP(D_{xy}>m)\ge\half-pb^{m-2}(3/2-s)\qquad(m\ge2).\label{eq:secondtail}
+\end{gather}
+For \(p\le a\), set \(n_a(s)=as^2/(1-s)\), and, for \(0\le s<9/10\), define
+\begin{equation}\label{eq:f}
+ F(s)=\sum_{m=2}^{21}\max\{0,\,1-ab^m,\,\half-ab^{m-2}(3/2-s)\}-n_a(s).
+\end{equation}
+Set \(F(s)=1\) for \(9/10\le s<1\). Then \(g\ge 2-4p+F(s)\).
+\end{lemma}
+\begin{proof}
+Fix the ordered words before \(x\) and after \(y\) and the set of \(m-1\) intervening letters at positive gap \(m\ge2\). Every extension of their induced order occurs once. Among the intervening letters the set \(I\) of those not above \(x\) is an ideal, as is the set \(V\) of those below \(y\). Incomparability gives \(V\subseteq I\). The first letter can move left across \(x\) if it lies in \(I\), and the last can move right across \(y\) if it lies outside \(V\). By Lemma~\ref{lem:end} the expected number of moves is at least \(1+(|I|-|V|)/(m-1)\ge1\).
+
+A gap-\((m-1)\) target has at most one preimage for each move. If it has both, their inverse swaps can be performed together:
+\[
+ u\,x\,A\,y\,w\ \longmapsto\ x\,u\,A\,w\,y .
+\]
+Only the two disjoint pairs are reversed. This injects the double targets into gap-\((m+1)\) extensions, also when the middle word \(A\) is empty. Counting moves gives the bound on \(c_m\); interchange \(x,y\) for \(b_m\).
+
+For gap \(2\) in either order, the intervening letter can move past at least one endpoint. Divide one unit of mass equally between its available moves. Regard the resulting adjacent pair as a single unoriented block and retain the side on which the moving letter arrives. For a specified block and side there are at most two sources. If the side letter is incomparable with both endpoints, each source gives weight \(1/2\). If it is comparable with one, there is at most one source. Each side thus receives at most one unit. There are \(\beta E(P')\) blocks in the ambient poset \(P'\), by fixing one expansion order. Division by \(E(P')\) gives \(c_2+b_2\le2\beta\).
+
+The rank-difference theorem of Kahn and Saks \cite{KS}, applied with \(x\strict y\) adjoined and then with \(y\strict x\) adjoined, makes each one-sided sequence log-concave. Conditioning only rescales its nonzero entries. Each support is an interval starting at \(1\): adjacent swaps connect the extensions of either augmented poset and change the gap by at most one. Put \(T_k=\sum_{j\ge k}b_j\). For \(b_k>0\), each \(b_{k+j}/b_k\) is nonincreasing in \(k\) on this support, by the successive-ratio inequalities, with a zero numerator allowed. Thus \(T_k/b_k\) decreases weakly, and \(T_{k+1}/T_k=1-b_k/T_k\le T_2/T_1=s\) whenever \(T_k>0\). Also \(b_2\ge s\beta\), by \(b_2/T_2\ge b_1/T_1\) when \(T_2>0\), and directly when \(T_2=0\). The ratio-free inequality \(T_{k+1}\le p s^k\) holds for all \(k\ge0\), including the zero tail. Summing from \(k=0\) and from \(k=2\) gives \eqref{eq:negative}.
+
+Now \(c_2\le(2-s)\beta\). Log-concavity gives the first bound in \eqref{eq:positive}, including zeros after the support. Summing it and using \(b-1=1-s\) gives the second. For \(m\ge2\), the three-term inequality at \(m\) gives
+\[
+ \PP(D_{xy}>m-2)\le 2c_{m-1}+2\PP(D_{xy}>m).
+\]
+Inserting \eqref{eq:positive} gives \eqref{eq:secondtail}. All the estimates so far hold without a small-minority assumption.
+
+Finally the equal unit-gap masses cancel in the truncated means, giving the identity
+\begin{equation}\label{eq:excess}
+ g=2-4p+\EE[(D_{xy}-2)_+]-N .
+\end{equation}
+Truncate the positive tail after \(m=21\) and substitute \(p\le a\) for \eqref{eq:f}. For \(s\ge9/10\) put \(v=1-s\). Since \(b=1+v\le e^v\) and \(a<4/11<1/e\), the decreasing function \(1-pe^{vt}\) is positive on \([0,1/v]\). Its left sum, including the last partial unit interval, yields
+\[
+ \EE[(D_{xy})_+]\ge\int_0^{1/v}(1-pe^{vt})\,dt=\frac{1-(e-1)p}{v}.
+\]
+Subtracting \(p/v\) and using \(e<11/4\) gives
+\[
+ g-(2-4p)\ge \frac{1-(11/4)p}{1-s}-2+4p .
+\]
+This right side decreases with \(p\) and increases with \(s\) in the range at hand. Its value at \(p=a,\ s=9/10\) is at least \(1\) by the rational comparisons in Section~\ref{sec:arith}. This includes the endpoint \(9/10\).
+\end{proof}
+
+\section{An ideal before a pivot and a continuous gap}\label{sec:pivot}
+Fix a letter \(y\) in an extension. Once the set of letters before \(y\) has been specified, the words to its left and right are independent. We use this observation in two ways. A last-letter event on the left and a first-letter event on the right have opposite monotonicities. Two prescribed endings on the left have the same monotonicity.
+
+\begin{lemma}[Pivot ideals and the gap-corner inequality]\label{lem:pivot}
+For \(t\in I\) write \(f_t(I)\) for the probability that \(t\) is last in a uniform extension of \(I\).
+\begin{enumerate}
+\item For ideals \(I\subseteq I'\) containing \(t\), one has \(|I'|f_t(I')\le |I|f_t(I)\). In particular \(f_t(I')\le f_t(I)\).
+\item Extension counts satisfy \(E(I\cup J)E(I\cap J)\ge E(I)E(J)\) on ideals. The ideal strictly preceding a specified pivot in a uniform extension has a log-supermodular law on its lattice of feasible values.
+\item For distinct \(x,y,z\), put \(H=\PP(x<_L y<_L z)>0\) and
+\[
+ C_1=\PP(x\adj y<_L z),\qquad C_2=\PP(x<_L y\adj z),\qquad
+ t=\PP(x\adj y\adj z).
+\]
+Then \(tH\le C_1C_2\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If \(t\) is not maximal in \(I'\), the first claim is immediate. Otherwise it is maximal in both ideals and \(f_t(I)=E(I\setminus\{t\})/E(I)\). Integrating the uniform law on \(\opoly(I')\) over the outside coordinates weights a point of \(\opoly(I)\) by its volume of completions. This volume decreases coordinatewise, since all cross constraints give lower bounds on outside coordinates. Association of the uniform law on \(\opoly(I)\), by the mesh argument of Lemma~\ref{lem:end} in ordinary coordinate order, shows that the probability of \(T_t>1-\varepsilon\) can only decrease under this weighting. The completion volume is a bounded Riemann-integrable slice volume (equivalently, take the mesh limit on both polytopes).
+
+Given the extension simplex, its ordered coordinates have the order-statistic law of an independent uniform sample. For an ideal of size \(m\), the chance its largest coordinate exceeds \(1-\varepsilon\) is \(m\varepsilon+O(\varepsilon^2)\), while the chance two do so is \(O(\varepsilon^2)\). Thus the coefficient of \(\varepsilon\) for \(T_t>1-\varepsilon\) is \(m f_t\). This proves part~1, including the factor of the ideal size.
+
+For part~2, add the elements of \(I\setminus J\) in extension order both to \(I\cap J\) and to \(J\). At each addition the new element \(v\) is maximal in both resulting ideals: no member of \(J\) is above \(v\). The factor by which the extension count changes is \(1/f_v\), which is at least as large on the larger ideal. Multiplication gives the inequality, also a consequence of Fishburn's inequality \cite[Theorem~3.4]{BFT}. In an ambient poset \(R\), the feasible ideals before \(y\) are the ideals containing its strict predecessors and disjoint from its principal filter. They form a distributive lattice. An ideal \(I\) has weight
+\[
+ E(I)\,E(R\setminus(I\cup\{y\})).
+\]
+The second factor is log-supermodular by duality, since the complementary filter interchanges unions and intersections. The product satisfies FKG.
+
+For part~3 condition on \(x<_L y<_L z\). With pivot \(y\), the restricted feasible ideals form the sublattice
+\[
+ \{\,I\text{ feasible before }y: x\in I,\ z\notin I\,\}.
+\]
+On it the same weights satisfy FKG. Given \(I\), the left and right extensions are independent and uniform. The probability \(f_x(I)\) of ending on \(x\) decreases with \(I\), including zero when \(x\) is not maximal. The probability of starting the complementary extension on \(z\) increases with \(I\), by the dual assertion. Nonpositive covariance gives \(t/H\le(C_1/H)(C_2/H)\).
+\end{proof}
+
+A rare reversal need not be an adjacency. We will need to bound the ratio between these probabilities in terms of a mean rank difference. Passing from discrete ranks to coordinates in the order polytope places the entire reversal event on one side of a single hyperplane. Its boundary density then records precisely the adjacent reversals.
+
+\begin{lemma}[A bound from the order polytope]\label{lem:continuous}
+Let \(x\parallel y\) in an \(m\)-element poset, \(u=\PP(y<_L x)<1/9\), \(\beta=\PP(y\adj x)\), and \(r=u/\beta\). Then
+\[
+ h(y)-h(x)\ge \frac{m+1}{m}\,r\bigl(\log(1/u)-1\bigr).
+\]
+In particular \(h(y)-h(x)<4\) implies \(r<4\).
+\end{lemma}
+\begin{proof}
+For a uniform order-polytope point \(T\) let \(Y=T_y-T_x\) and \(A(v)=\PP(Y\le v)\). The set of \((T,v)\) satisfying this inequality is convex. Integrating its indicator in \(T\) gives a log-concave function of \(v\) by Pr\'ekopa's marginal theorem \cite{Pre}. One may first restrict \(v\) to any finite interval. This use of convexity is related to the geometric approach to balance in \cite{KL}.
+
+Within a simplex, a spacing of \(j\) rank steps has the \(\operatorname{Beta}(j,m+1-j)\) law. Its density at zero from the right is \(m\) for \(j=1\) and zero otherwise, and its mean is \(j/(m+1)\). Thus \((m+1)\EE Y=h(y)-h(x)\), \(A(0)=u\), and \(A'(0)=m\beta\), using both ordered unit-gap masses for the two one-sided derivatives. The tangent to \(\log A\) gives \(A(v)\le u\exp(mv/r)\). Integrating this bound on the two sides of zero gives
+\[
+ \EE Y\ge
+ \int_0^{(r/m)\log(1/u)}(1-ue^{mv/r})\,dv
+       -\int_{-\infty}^0 ue^{mv/r}\,dv
+ =\frac rm\bigl(\log(1/u)-1\bigr).
+\]
+For the last assertion, \(e^2<9\), so the logarithmic factor is greater than one.
+\end{proof}
+
+\section{Sorting a word and clipping its diagram}\label{sec:young}
+Let \(x\parallel y\). Keep \(u=\PP(y<_L x)\), \(\beta=\PP(y\adj x)\), \(r=u/\beta\), and set \(w=u-\beta\). Call an extension with \(y\adj x\) a \emph{base}. Write \(\PP_*,\EE_*\) for uniform probability and expectation on bases. We use only the bases and the extensions with \(x<_L y\) in the following partition. The remaining extensions contribute to the negative mean in \eqref{eq:negative}.
+
+\begin{lemma}[Fiber of a base]\label{lem:fiber}
+Each base has a Young diagram \(\Lambda\) whose subdiagrams index its fiber. The empty subdiagram represents the base. A nonempty \(\mu\subseteq\Lambda\) represents an extension with positive gap
+\(\rho(\mu)=\htg(\mu)+\wdg(\mu)-1\). Define
+\[
+ \ell(\Lambda)=\frac{31}{2}
+       -\sum_{\varnothing\ne\mu\subseteq\Lambda}\bigl(9/2-\rho(\mu)\bigr),
+ \qquad L_*=\EE_*\ell(\Lambda).
+\]
+For any \(\Lambda\), one has \(\ell(\Lambda)\ge0\), and \(\ell(\Lambda)\ge1\) when \(\htg(\Lambda)<3\). Moreover,
+\begin{align}
+ \#\{\mu\subseteq\Lambda:\htg(\mu)\ge3\}&\ge5(1-\ell(\Lambda)),\nonumber\\
+ \#\{\mu\subseteq\Lambda:\htg(\mu)<3\}&\ge9(1-\ell(\Lambda)),\label{eq:heights}\\
+ h(y)-h(x)&\ge 9/2-21u+\beta L_*+(31/2-r)w.\label{eq:fiberspan}
+\end{align}
+The count of short diagrams includes the empty diagram.
+\end{lemma}
+\begin{proof}
+Put \(D=\downarrow y\). In an extension with \(x<_L y\), stably sort the interval from \(x\) through \(y\) with its \(D\)-letters first. No letter outside \(D\) is below one in \(D\), so this gives a legal extension. The last \(D\)-letter is \(y\) and the first remaining letter is \(x\). Map each base to itself.
+
+In the base, read the maximal \(D\)-run ending at \(y\) backwards as \(d_1=y,d_2,\ldots,d_H\), and the maximal complementary run starting at \(x\) forwards as \(b_1=x,b_2,\ldots,b_W\). A preimage can change only these runs: the two sorted pieces of its interval are respectively a suffix and a prefix of them. Their internal orders are fixed. The inverted cells \((i,j)\), where \(b_j\) now precedes \(d_i\), form an ideal of the product \([H]\times[W]\), hence a Young diagram. Conversely such an ideal specifies a unique shuffle: the length of row \(i\) is the number of \(b\)'s before \(d_i\). Delete from the rectangle all cells with \(d_i\strict b_j\) \emph{and their upper closures}. The remaining diagram \(\Lambda\) allows precisely the legal shuffles, since their only reversals are the chosen cells. In a nonempty shuffle the interval from \(b_1\) through \(d_1\) contains precisely the letters indexed by its occupied rows and columns. Its rank difference is \(\rho(\mu)\), and sorting it recovers the base.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=0.47cm,y=0.47cm,font=\small]
+  \foreach \i/\last in {1/3,2/2,3/1} {
+    \foreach \j in {1,...,\last}
+      \draw[black!70,fill=white] (\j-1,-\i+1) rectangle (\j,-\i);
+  }
+  \foreach \i/\last in {1/2,2/1,3/1} {
+    \foreach \j in {1,...,\last}
+      \draw[black!70,fill=black!22] (\j-1,-\i+1) rectangle (\j,-\i);
+  }
+  \foreach \i/\name in {1/{d_1=y},2/{d_2},3/{d_3}}
+     \node[anchor=east] at (-0.16,0.5-\i) {\(\name\)};
+  \foreach \j/\name in {1/x,2/b_2,3/b_3}
+     \node at (\j-0.5,0.48) {\(\name\)};
+  \node[anchor=west] at (5,-0.65) {Base \(\quad d_3\,d_2\,y\,x\,b_2\,b_3\)};
+  \node[anchor=west] at (5,-2.1) {Shuffle \(\quad x\,d_3\,d_2\,b_2\,y\,b_3\)};
+\end{tikzpicture}
+\caption{The staircase fiber. The chains \(d_3\strict d_2\strict y\) and \(x\strict b_2\strict b_3\) have cross relations \(d_3\strict b_2\) and \(d_2\strict b_3\). The shaded subdiagram \((2,1,1)\) gives gap \(3+2-1=4\).}\label{fig:fiber}
+\end{figure}
+
+For the inequalities, clip \(\Lambda\) to \(\Lambda'=\Lambda\cap[4]^2\). Every subdiagram lost has height or width at least five, and hence \(\rho\ge5\). Its contribution to \(\ell(\Lambda)-\ell(\Lambda')\) is positive. Both counts in \eqref{eq:heights} can only increase on restoring the omitted cells, and clipping preserves the condition of height less than three. There are \(\binom84=70\) diagrams in the square. Section~\ref{sec:arith} gives the finite check. In Figure~\ref{fig:fiber} the staircase \((3,2,1)\) has \(\ell=0\) and the two counts are exactly \(5\) and \(9\). In particular both coefficients have a counting interpretation even at zero loss.
+
+Sum the defining identity for \(\ell\) over bases and divide by the number of all extensions. A mean of counts per base is thereby multiplied by \(\beta\). This gives
+\[
+ \EE[(D_{xy})_+]=\tfrac92(1-u)-\tfrac{31}2\beta+\beta L_*.
+\]
+By \eqref{eq:negative} the negative mean is at most \(u^2/\beta=u+rw\). Substitute \(\beta=u-w\) to obtain \eqref{eq:fiberspan}.
+\end{proof}
+
+\section{Three consecutive positions}\label{sec:windows}
+We need two estimates for a short interval of majority positions. The first transfers a lower bound from one edge to the next. The second determines the order relations inside the interval from an upper bound on its mean span. Use the following constants for the fixed choice of \(a\):
+\begin{equation}\label{eq:parameters}
+\begin{aligned}
+ \lambda&=a/(1-2a), & T&=a\lambda, & K&=3a-1+T,\\
+ U&=(4a-1)/2, & s_*&=U/a, & k&=K-Ts_*=\tfrac72a-1,\\
+ u_0&=K/\lambda, & L_f&=K+21U-3/2, & \dmax&=4L_f/21 .
+\end{aligned}
+\end{equation}
+Put \(B(s)=T\min(s,s_*)\). In particular \(0<k<K<a\), \(0<s_*<1\), \(L_f>0\), and \(0<U<u_0=U+k/\lambda<1/9\). The constant \(K\) is the displacement loss allowed at an induction step. The part \(B(s)\) recovered on the outgoing edge depends on how often its reversal is nonadjacent.
+
+Call a triple \(x,y,z\) in majority order a \emph{D-window} if \(x\strict z,\ x\parallel y,\ y\parallel z\). Use \(p,q\) for the two successive minority probabilities and attach subscripts \(p,q\) to their pair parameters. Let \(G=h(z)-h(x)\).
+
+\begin{lemma}[Transfer through a D-window]\label{lem:transfer}
+In a D-window put \(t=\PP(x\adj y\adj z)\), and let \(Z\) be the expected number of letters other than \(x,y,z\) strictly between \(x\) and \(z\), minus \(2(1-p-q-t)\). Then
+\begin{align}
+ t(1-p-q)&\le\beta_p\beta_q,\qquad t\le T(1-s_p)(1-s_q), \label{eq:dt}\\
+ G&=4-3(p+q)-2t+Z, \label{eq:spanD}\\
+ Z&\ge\PP(x<_L y<_L z,\ D_{xy}\ge3), \label{eq:witnessZ}\\
+ h(y)-h(x)&\ge 2-4p+q-t-N_p+N_q,\label{eq:dedge}\\
+ h(y)-h(x)+p-q&\ge1-K+B(s_q).\label{eq:transfer}
+\end{align}
+\end{lemma}
+\begin{proof}
+The relative orders \(xyz,yxz,xzy\) have masses \(1-p-q,p,q\). For \(xyz\), the two arms are \(C_1=\PP(x\adj y<_L z)=\beta_p\) and \(C_2=\PP(x<_L y\adj z)=\beta_q\): swapping the ordered adjacent pair in each arm accounts for every reverse adjacency. Lemma~\ref{lem:pivot}(3) and \(pq/(1-p-q)\le T\) give \eqref{eq:dt}.
+
+The span counts one step, the possible middle letter \(y\) of mass \(1-p-q\), and all outside letters. This gives \eqref{eq:spanD}. On \(xyz\) let \(i,j\) be the numbers of letters in the two open gaps. Each noncontiguous \(xyz\) must account for two outside letters to pay the subtracted term in \(Z\). If \(i,j\ge1\), then \(i+j\ge2+\ind_{\{i\ge2\}}\). If \(i=0,\ j\ge1\), swap \(x\adj y\) to get a partner of order \(yxz\); the two extensions together contribute \(2j\). If \(j=0,\ i\ge1\), swap \(y\adj z\) to get a partner of order \(xzy\); the contribution is \(2i\ge2+\ind_{\{i\ge2\}}\). Each partner has a unique inverse in its class and the two classes have disjoint orders. This proves \eqref{eq:witnessZ}.
+
+On \(xzy\), with rank steps \(i\) from \(x\) to \(z\) and \(j\) from \(z\) to \(y\), the positive excess for \(xy\) is
+\((i-1)+(j-1)\ge \ind_{\{(i,j)\ne(1,1)\}}+(j-2)_+\).
+The exceptional ordered block \(\word{xzy}\) has mass \(t\) by swapping \(z\adj y\); the negative excess for \(yz\) occurs entirely on \(xzy\). Hence \(\EE[(D_{xy}-2)_+]\ge q-t+N_q\), and \eqref{eq:excess} gives \eqref{eq:dedge}.
+
+For \(0\le s_p\le1/3\), use \eqref{eq:dt} and \(N_p\le n_a(s_p)\) in \eqref{eq:dedge}. The left side of \eqref{eq:transfer} is then at least \(1-K+\phi(s_p,s_q)\), where
+\[
+ \phi(v,z)=T(v+z-vz)-n_a(v).
+\]
+This is concave in \(v\). At \(v=0,1/3\) the two endpoint lines in \(z\) are \(Tz\) and \(T(1+2z)/3-a/6\). They meet at \(s_*\), and each dominates \(B(z)\) on \([0,1]\) (compare at \(0,s_*,1\)). For \(s_p\ge1/3\), Lemma~\ref{lem:pair} gives \(h(y)-h(x)+p-q\ge2-4a+F(s_p)\ge1\), the last inequality being checked in Section~\ref{sec:arith}. Since \(K-B(1)=k>0\), this also implies \eqref{eq:transfer}.
+\end{proof}
+
+\begin{lemma}[Forcing the window]\label{lem:force}
+Suppose \(x,y,z\) are in majority order, \(x\parallel y\), and every minority probability is at most \(a\). If either of
+\begin{equation}\label{eq:branches}
+ G\le 2+2K+(a-p)-B(s_p),\qquad G\le2+K+\dmax
+\end{equation}
+holds, then \(x,y,z\) form a D-window.
+\end{lemma}
+\begin{proof}
+Write \(A_{\rm cap}(v)=\max\{2+2K-B(v),\,2+K+\dmax\}\). We bound the span in each of the three remaining configurations, retaining the subtraction of \(a-p\) in the first test of \eqref{eq:branches}.
+
+\smallskip\noindent\emph{Case A: \(x\strict z,\ y\strict z\).}
+The span from \(x\) to \(z\) is at least \(1+(D_{xy})_+\) in every extension. The first two positive tails give \(G\ge1+(1-p)+(1-p-\beta_p)\ge3-3p\). Thus \(G-(a-p)\ge3-3a>A_{\rm cap}(0)\).
+
+\smallskip\noindent\emph{Case B: \(y\strict z,\ x\parallel z\).}
+Put \(v=\PP(z<_L x)\). On this event \(z\) intervenes in the reversal of \(xy\), so \(v\le ps_p\). On \(yxz\), of mass \(p-v\), the \(yz\) gap is at least two, and at least three unless \(x\adj z\). Swapping such an adjacency injects the exceptional extensions into \(z<_L x\). It follows that
+\[
+ h(z)-h(y)\ge1+p-v+(p-2v)_+\ge1+p\,m(s_p),\qquad
+ m(s)=\max(1-s,2-3s).
+\]
+Add \(h(y)-h(x)\ge2-4p+F(s_p)\). Since \(m(s)\le2\), replacing \(p\) by \(a\) weakly decreases the resulting lower bound for either \(G\) or \(G-(a-p)\). The interval check gives \(3-4a+F(s)+a\,m(s)>A_{\rm cap}(s)\) throughout \(0\le s<1\).
+
+\smallskip\noindent\emph{Case C: \(x,y,z\) form an antichain.}
+Set \(s_1=s_p,\ s_2=s_q,\ r_1=ps_1,\ r_2=qs_2,\ r_\Sigma=r_1+r_2\), and \(\sigma=p+q\). Put
+\[
+ \chi=(1-s_1)r_1+(1-s_2)r_2,\qquad
+ T_0=\frac{ps_1^2}{1-s_1}+\frac{qs_2^2}{1-s_2},\qquad
+ J=\EE[(D_{xy}-2)_+]+\EE[(D_{yz}-2)_+].
+\]
+By \eqref{eq:excess}, \(G+T_0\ge4-4\sigma+J\). Also the two single-pair bounds give \(G\ge4-4\sigma+F(s_1)+F(s_2)\). For either branch the latter gives the common lower bound \(4-8a+F(s_1)+F(s_2)\) after substituting \(a,a\). The one-variable checks give \(F\ge3/50\) everywhere and \(F\ge19/50\) for \(s\ge3/5\). Since \(4-8a+3/50+19/50>A_{\rm cap}(0)\), it remains to consider \([0,3/5]^2\).
+
+We derive five more lower bounds for \(G+T_0\) on this square. Put \(P_{ij}=\PP(xyz,\ D_{xy}=i,\ D_{yz}=j)\), and let a dot denote summation over the corresponding positive index. Use the following masses:
+\[
+ A=\PP(xyz),\quad C=P_{11},\quad \eta=P_{12}+P_{21},\quad
+ R=P_{1\bullet}+P_{\bullet1}.
+\]
+By adjacent swaps \(C\) is the mass of \emph{each} of the six contiguous words. Let \(\mathcal M_1,\mathcal M_2\) be the families of extensions in orders \(yxz,xzy\), respectively, whose reversed edge is nonadjacent. Let \(\mathcal G_i\subseteq\mathcal M_i\) consist of those with reversed gap two and \(x\adj z\). Put \(m_i=\PP(\mathcal M_i)\) and \(\kappa_i=\PP(\mathcal G_i)\). Write \(m_\Sigma=m_1+m_2\), \(\kappa_\Sigma=\kappa_1+\kappa_2\), \(\alpha_i=\min(C,\kappa_i)\), \(\alpha=\alpha_1+\alpha_2\), and \(\alpha_0=\min(\alpha_1,\alpha_2)\). Finally set
+\[
+ \omega=\PP(yzx)+\PP(zxy),\qquad \nu=\PP(zyx)-C .
+\]
+Let \(\iota\) be the expected number of nonadjacent reversed edges, counted on \(zyx\) and set to zero on other orders. Thus \(\nu\le\iota\le2\nu\). Counting the two reversals by relative order gives
+\begin{align}
+ A&=1-\sigma+C+\nu, & r_\Sigma&=m_\Sigma+\omega+\iota, \nonumber\\
+ R&=\sigma-r_\Sigma-2(C+\nu)+\iota, & r_i&\ge C+2\kappa_i . \label{eq:counts}
+\end{align}
+Indeed, each order counted in \(\omega\) reverses one edge nonadjacently. The adjacent reversals on \(zyx\) have total mass \(2(C+\nu)-\iota\); all other adjacent reversals are swap partners of the two arms counted by \(R\). For the last inequality count the extensions in \(\mathcal G_i\), their images on swapping \(x\adj z\), and the contiguous word in that image order. The images are noncontiguous in the three letters, and the three families are disjoint.
+
+\smallskip\noindent\emph{Short gaps.}
+In a word \(xywz\) contributing to \(P_{12}\), if \(w\parallel z\), send it to \(xyzw\). If \(w\strict z\), then \(w\parallel x,y\), and it maps both to \(wxyz\) and to \(ywxz\). The two target capacities in the latter class are \(C,\kappa_1\). Reversal and interchange of \(x,z\) give the transposed bound. Hence
+\[
+ P_{12}\le C+\alpha_1,\qquad P_{21}\le C+\alpha_2,\qquad
+ \eta\le 2C+\alpha .
+\]
+For \(P_{22}\) the source block is \(xuywz\). The following table lists a separate injection into each indicated target class. The bits specify \(x\strict u,\ w\strict z\), in that order.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Bits & Target with \(xyz\) contiguous & Target in \(\mathcal G_1\) & Target in \(\mathcal G_2\) & Bound\\
+\midrule
+\(00\)& \(uxyzw\) & & & \(C\)\\
+\(01\)& \(uwxyz\) & \(uywxz\) & & \(\alpha_1\)\\
+\(10\)& \(xyzuw\) & & \(xzuyw\) & \(\alpha_2\)\\
+\(11\)& \(wxyzu\) & \(ywxzu\) & \(wxzuy\) & \(\alpha_0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+A bit equal to zero allows the corresponding endpoint swap. When \(x\strict u\), the letters \(y,z\) are incomparable with \(u\) wherever they are crossed; when \(w\strict z\), the same holds for \(x,y\) and \(w\). With both bits equal to one, \(u\strict w\) would give \(x\strict z\), and \(w\strict u\) is impossible in the source. Thus every displayed word is legal. In each column and bit class the outside word is fixed and the positions around \(x,y,z\) recover \(u,w\). Adding the class bounds yields \(P_{22}\le C+\alpha+\alpha_0\).
+
+For \(P_{2j}\), swap \(x\) with the intervening letter \(u\) if \(x\parallel u\). Otherwise \(x\strict u\) forces \(u\parallel y\), so move \(y\) left across \(u\). The two injections give
+\[
+ P_{2j}\le P_{1j}+P_{1,j+1},\qquad
+ P_{i2}\le P_{i1}+P_{i+1,1}.
+\]
+This extends the short-gap switch used in \cite[\S5]{BFT}. Summing the first inequality for \(j\ge2\) gives \(P_{2\bullet}\le P_{21}+2P_{1\bullet}-2C-P_{12}\). Adding its transpose gives \(P_{2\bullet}+P_{\bullet2}\le2R-4C\).
+
+\smallskip\noindent\emph{Three counts of the positive excess.}
+We claim
+\begin{align}
+ J&\ge 2-3\sigma+r_\Sigma+2C+4\nu-\iota, \tag{I}\label{eq:credit1}\\
+ J&\ge 2-2\sigma-4C-2\alpha-2\alpha_0+2\nu, \tag{II}\label{eq:credit2}\\
+ J&\ge 2-3\sigma+2r_\Sigma+\chi-8C+\iota-2\nu . \tag{III}\label{eq:credit3}
+\end{align}
+For \eqref{eq:credit1}, count one unit for each positive gap of length at least three in order \(xyz\). This gives at least \(2A-3R+4C\). The swapped partner of gaps \((1,j)\) contributes \(j-1\), with the analogous contribution from \((i,1)\). Truncating each at two gives \(2R-4C-\eta\). In \(\mathcal M_1\cup\mathcal M_2\) the positive gap is at least four except in \(\mathcal G_1\cup\mathcal G_2\), where it is three. This adds \(2m_\Sigma-\kappa_\Sigma\ge\alpha\). Substituting \(\eta\le2C+\alpha\) and \eqref{eq:counts} gives \eqref{eq:credit1}.
+
+For \eqref{eq:credit2}, group an \(xyz\) extension with each of its partners obtained by swapping \(x\adj y\) or \(y\adj z\). Within a group of gaps \(i,j\) the total contribution to \(J\) is
+\[
+ (i-2)_++(j-2)_++\ind_{\{i=1\}}(j-1)+\ind_{\{j=1\}}(i-1).
+\]
+Relative to a contribution of two units per group, the deficit is two at \((1,1)\) and \((2,2)\). It is one at \((1,2)\), \((2,1)\), \((2,3)\) and \((3,2)\). The surpluses at \((1,3)\) and \((1,4)\) are one and three. They cover \(P_{23}\le P_{13}+P_{14}\), and their transposes cover \(P_{32}\). Adding the contribution from \(\mathcal M_1\cup\mathcal M_2\) gives \(J\ge2A-2C-2P_{22}-\eta+\alpha\). The short-gap bounds give \eqref{eq:credit2}.
+
+For \eqref{eq:credit3} write \(\theta_1=p,\ \theta_2=q\). On edge \(i\), with unit mass \(\beta_i\) and negative gap-two mass \(b_{2,i}\), the probability of positive gap at least three is at least \(1-\theta_i-3\beta_i+b_{2,i}\). The tail argument in Lemma~\ref{lem:pair} gives \(b_{2,i}\ge(1-s_i)r_i\). Summing gives \(2-4\sigma+3r_\Sigma+\chi\). At the next tail level, the partners of \((1,j)\) for \(j\ge3\) and of \((i,1)\) for \(i\ge3\) each have a gap at least four. They add \(R-2C-\eta\). Inserting \eqref{eq:counts} and \(\eta\le4C\) gives \eqref{eq:credit3}.
+
+\smallskip\noindent\emph{Eliminating the word masses.}
+The bounds \(\alpha_i\le C,\ \alpha_i\le\kappa_i\) and \eqref{eq:counts} imply
+\[
+ 2\alpha+2\alpha_0\le
+ \min\{6C,\ \tfrac32(r_\Sigma-2C),\ 2r_1,\ 2r_2\}.
+\]
+For example, \(\alpha+\alpha_0\le\alpha_1+2\alpha_2\le C+2\kappa_2\le r_2\), and \(2\alpha+2\alpha_0\le3\alpha\le3(r_\Sigma-2C)/2\).
+Add \(4-4\sigma\) to the following convex combinations of \eqref{eq:credit1}--\eqref{eq:credit3}. Each row gives a lower bound for \(G+T_0\).
+\begin{equation}\label{eq:five}
+\begin{array}{@{}ccc@{\qquad}l@{}}
+ \mathrm{I}&\mathrm{II}&\mathrm{III}&\text{Lower bound}\\[2pt]
+ 5/6&1/6&0&6-41\sigma/6+5r_\Sigma/6\\
+ 1/3&2/3&0&6-19\sigma/3-2r_\Sigma/3\\
+ 2/3&1/3&0&6-20\sigma/3+2\max(r_1,r_2)/3\\
+ 0&1&0&6-6\sigma-6\min(r_1,r_2)\\
+ 4/5&0&1/5&6-7\sigma+(6r_\Sigma+\chi)/5 .
+\end{array}
+\end{equation}
+In the first three rows use respectively the bounds \(6C,\ 3(r_\Sigma-2C)/2,\ 2\min(r_1,r_2)\) just proved. The fourth also uses \(C\le\min(r_1,r_2)\). In the last row the \(C\) terms cancel. In every row the remaining terms in \(\nu,\iota\) are nonnegative since \(\iota\le2\nu\).
+
+With \(s_1,s_2\) fixed, each affine piece on the right of \eqref{eq:five} has slope at most \(-28/5\) in each of \(p,q\). Subtracting \(T_0\) only decreases these slopes. Even after subtracting \(a-p\) in the first branch, substituting \(p=q=a\) weakly decreases each lower bound. Section~\ref{sec:arith} verifies on each of 256 closed squares that the maximum of the resulting bounds and the single-pair estimate strictly exceeds the required cap. This excludes Case C and proves the lemma.
+\end{proof}
+
+\section{A reversal across three positions}\label{sec:cross}
+Consider four consecutive majority positions \(w_0,w_1,w_2,w_3\). Two overlapping D-windows give \(w_0\strict w_2\) and \(w_1\strict w_3\). We estimate the span of the outside pair when it admits a reversal. The estimate has two forms because, after a step of length three, only a weaker lower bound on the preceding displacement will be available.
+
+Use local edge indices on these four positions and their incoming edge, with the same \(p_i,\delta_i,e_i\) as for the corresponding global positions. Suppose
+\[
+ w_0\strict w_2,\qquad w_1\strict w_3,\qquad
+ w_0\parallel w_1,\quad w_1\parallel w_2,\quad w_0\parallel w_3 .
+\]
+Put \(x=w_0,\ y=w_3\), and use \(u,\beta,r,w,L_*\) for this pair as in Section~\ref{sec:young}. Write \(q=1-p_0-p_1=\PP(w_0<_L w_1<_L w_2)\) and define
+\[
+ \tau=\PP(w_0\adj w_1\adj w_2),\qquad
+ \xi=\PP\bigl(w_1<_L w_0<_L w_3,\ \rk_L(w_0)-\rk_L(w_1)\ge2\bigr).
+\]
+Let \(Z\) refer to the first triple \(w_0,w_1,w_2\) in Lemma~\ref{lem:transfer}, and put
+\[
+ D=2(4a-1-u-\beta)=4(U-u)+2w.
+\]
+
+\begin{theorem}[Crossing theorem]\label{thm:cross}
+Suppose \(e_2-e_0<-\Delta_0\) with \(\Delta_0\ge0\). Then
+\begin{align}
+ 2(\delta_0+\delta_1)+\delta_{-1}+\delta_2+\Delta_0+Z
+ &<2(3a-1+\tau)\nonumber\\
+ &\le \min\{D,\,2\lambda(u_0-u-\xi)\}. \label{eq:budget}
+\end{align}
+For both \((E_0,\mu)=(k,\lambda)\) \textup{(Type I)} and \((E_0,\mu)=(\dmax,0)\) \textup{(Type II)}, one has
+\begin{equation}\label{eq:cross}
+ h(w_3)-h(w_0)>3+E_0+\mu(U-u)_++D-Z .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The short triple.}
+The event \(w_3<_L w_0\) places \(w_3\) strictly between \(w_1,w_0\). Consequently
+\(\PP(w_1\adj w_0)=p_0-u-\xi\).
+In the ordered corner formula for \(w_0,w_1,w_2\) the arms are
+\[
+ C_1=\PP(w_0\adj w_1<_L w_2)=p_0-u-\xi,\qquad
+ C_2=\PP(w_0<_L w_1\adj w_2)\le p_1 .
+\]
+Swapping the first or second ordered block proves the respective assertions. By Lemma~\ref{lem:pivot}(3),
+\(\tau q\le(p_0-u-\xi)p_1\). Thus \(\tau\le\lambda(a-u-\xi)\). Independently, the three events
+\[
+ \word{w_1w_0w_2},\qquad w_3<_L w_0,\qquad w_0\adj w_3
+\]
+are disjoint subsets of \(w_1<_L w_0\). In the first, \(w_3\) follows the whole block because \(w_1\strict w_3\); in the last the immediate successor of \(w_0\) is \(w_3\). Their masses are \(\tau,u,\beta\). Hence \(\tau+u+\beta\le p_0\le a\). These two upper bounds on \(\tau\) give the second line of \eqref{eq:budget}, using \(\lambda u_0=3a-1+\lambda a\).
+
+By \eqref{eq:spanD}, \(h(w_2)-h(w_0)=1+3q-2\tau+Z\). Substituting in the definition of \(e\) gives
+\[
+ e_2-e_0=2-2(p_0+p_1)-p_{-1}-p_2-2\tau+Z.
+\]
+Our strict hypothesis gives the first inequality in \eqref{eq:budget}. Since \(Z\ge0\), in particular
+\begin{equation}\label{eq:crosscons}
+ 0<u<u_0,\qquad 0<D<4U,\qquad
+ w>2(u-U),\qquad \xi+\frac{Z}{2\lambda}<u_0-u .
+\end{equation}
+
+\smallskip\noindent\emph{Finding a single letter.}
+The fiber inequality \eqref{eq:heights} splits extensions at the third row of each base diagram. To turn its two counts into a comparison probability, we need the same third-row letter on sufficiently many bases. Contract the ordered block \(\word{yx}\) to a pivot \(z\). Its predecessors and successors are respectively the unions of those of \(x,y\), with \(x,y\) removed. The resulting order is acyclic by incomparability; expanding \(z\) as \(yx\) bijects its extensions with the bases. Here \(w_1\strict z\strict w_2\). Set
+\[
+ \mathcal T=\{t\in\downarrow y\setminus\{y,w_1\}:t\not\strict x\},\qquad
+ \pi_t=\PP_*(\word{t\,w_1z}),\qquad S=\sum_{t\in\mathcal T}\pi_t .
+\]
+In the original poset every \(t\in\mathcal T\) is below \(y\) and incomparable with \(x\). Write \(c=\PP_*(\htg(\Lambda)<3)\), so \(c\le L_*\).
+
+On a base of height at least three with \(w_1\) immediately before \(y\), the third-row letter belongs to \(\mathcal T\), since the cell \((3,1)\) is allowed. On a base missing that adjacency, swapping \(y\adj x\) produces \(w_1<_L w_0<_L w_3\) with the first gap at least two. This injects the exception into the \(\xi\) event on the unconditioned scale. The single-letter block events are disjoint, so
+\begin{equation}\label{eq:S}
+ S\ge1-c-\xi/\beta .
+\end{equation}
+
+Condition on the ideal \(I\) before \(z\) in the contracted poset. It always contains \(w_1\) and every candidate \(t\). The conditional block probability is
+\[
+ g_t(I)=f_{w_1}(I)f_t(I\setminus\{w_1\}),
+\]
+with value zero if either removal is illegal. It decreases with \(I\) by Lemma~\ref{lem:pivot}(1) applied at the two successive removals. If \(g_t(I),g_{t'}(I)>0\) for distinct candidates, both are maximal after removing \(w_1\). Removing \(t\) can only increase the last-letter probability of \(t'\). Hence
+\[
+\begin{aligned}
+ \PP_*(\word{t'tw_1z}\mid I)
+ &= f_{w_1}(I)\,f_t(I\setminus\{w_1\})\,f_{t'}(I\setminus\{w_1,t\})\\
+ &\ge g_t(I)g_{t'}(I),
+\end{aligned}
+\]
+where the extra factor \(f_{w_1}(I)\) on the right is at most one. The inequality also holds if a single probability vanishes. Applying FKG to the two decreasing functions on the same pivot lattice gives \(\PP_*(\word{t'tw_1z})\ge\pi_t\pi_{t'}\).
+
+Expand the block in such a double witness and make the change
+\[
+ t'\,t\,w_1\,y\,x\ \longmapsto\ x\,t'\,t\,w_1\,y .
+\]
+The four crossed letters are incomparable with \(x\). Also \(w_2\) follows \(y\), since it followed the contracted pivot. The new extension has \(w_0<_L w_1<_L w_2\) with at least two letters in its first gap. Sorting recovers the base by Lemma~\ref{lem:fiber}, and the base recovers the ordered pair \(t',t\). By \eqref{eq:witnessZ}, on multiplying the count by the base mass we obtain
+\[
+ \beta\left(S^2-\sum_t\pi_t^2\right)\le Z.
+\]
+If \(S>0\), choose a maximizer \(t^*\). Then
+\(\pi_{t^*}\ge\sum_t\pi_t^2/S\ge S-Z/(\beta S)\).
+
+On the event \(\mathcal B=\word{t^*w_1yx}\) in a base, its first three row letters are \(y,w_1,t^*\), all incomparable with \(x\), and \((3,1)\in\Lambda\). Within this fiber \(x<_L t^*\) is equivalent to \(\htg(\mu)\ge3\). The complementary diagrams give \(t^*<_L x\), including the empty one. Since \(\mathcal B\) is disjoint from the low bases, \(\EE_*[\ind_{\mathcal B}\ell(\Lambda)]\le L_*-c\). Thus
+\[
+ \EE_*[\ind_{\mathcal B}(1-\ell(\Lambda))]
+ \ge S-\frac{Z}{\beta S}-L_*+c
+ \ge 1-L_*-\frac{\xi}{\beta}-\frac{Z}{\beta S}.
+\]
+Multiplying \eqref{eq:heights} by the base mass and retaining these fibers therefore gives
+\begin{equation}\label{eq:found}
+ \PP(x<_L t^*)\ge5F_*,\qquad \PP(t^*<_L x)\ge9F_*,
+ \qquad F_*=\beta(1-L_*)-\xi-Z/S .
+\end{equation}
+
+\smallskip\noindent\emph{The two span bounds.}
+Fix either of the two choices of \((E_0,\mu)\). If \eqref{eq:cross} fails, the mean span of \(x,y\) is strictly less than \(3+E_0+\mu U+4U<4\), by \eqref{eq:crosscons} and the scalar check in Section~\ref{sec:arith}. Since \(u<u_0<1/9\), Lemma~\ref{lem:continuous} gives \(r<4\). Compare \eqref{eq:fiberspan} with the assumed upper span and use \(D=4(U-u)+2w\). With \(L_0=E_0+21U-3/2>0\) this gives
+\begin{equation}\label{eq:master}
+ \beta L_*+(27/2-r)w+Z+17(U-u)-\mu(U-u)_+\le L_0 .
+\end{equation}
+The constant \(L_0\) depends on the crossing type.
+
+If \(u=U-\varepsilon\le U\), the first three terms of \eqref{eq:master} have sum at most \(L_0-(17-\mu)\varepsilon\). Hence \(u\ge u_\ell=U-L_0/(17-\mu)\). Using \(\xi<u_0-U+\varepsilon\) also gives \(\beta L_*+\xi<L_0+u_0-U-(16-\mu)\varepsilon\).
+If \(u>U\), then \(17(u-U)<17w/2\) by \eqref{eq:crosscons}. Removing this term from \eqref{eq:master} leaves \(\beta L_*+(5-r)w+Z<L_0\), and \(\xi<u_0-U\). In both cases,
+\begin{equation}\label{eq:common}
+ u\ge u_\ell,\qquad \beta L_*+(5-r)w+Z\le L_0,\qquad
+ \beta L_*+\xi<L_0+u_0-U .
+\end{equation}
+
+As \(5-r>1\) and \(L_0>0\), we get \(w<L_0\). The scalar check gives \(u_\ell>L_0\). Substituting first in \(r=1+w/(u-w)\) and then back in \eqref{eq:common} yields successive bounds
+\[
+ r<r_h=\frac{u_\ell}{u_\ell-L_0}<4,\qquad
+ w<w_h=\frac{L_0}{5-r_h},\qquad
+ \beta>\beta_{\min}=u_\ell-w_h>0 .
+\]
+Now \eqref{eq:S}, \(c\le L_*\), and \eqref{eq:common} give
+\begin{equation}\label{eq:Smin}
+ S> S_{\min}=1-\frac{L_0+u_0-U}{\beta_{\min}}
+       \ \ge\ \frac{2\lambda}{2\lambda+1}>0 .
+\end{equation}
+The last weak inequality is checked for each type. This proves the existence of the maximizer in \eqref{eq:found} before using that estimate.
+
+Substitute \(\xi<u_0-u-Z/(2\lambda)\) in \eqref{eq:found}. By \eqref{eq:Smin} the residual coefficient of \(Z\) is positive, so
+\[
+\begin{aligned}
+ F_*&>2u-u_0-(\beta L_*+w+Z)
+           +Z\left(1+\frac1{2\lambda}-\frac1S\right)\\
+    &\ge 2u-u_0-(\beta L_*+w+Z).
+\end{aligned}
+\]
+When \(u=U-\varepsilon\le U\), \eqref{eq:master} bounds the sum in parentheses by \(L_0-(17-\mu)\varepsilon\), leaving at least \(2U-u_0-L_0+(15-\mu)\varepsilon\). When \(u>U\), \eqref{eq:common} bounds the sum by \(L_0\). In either case \(F_*>F_{\min}=2U-u_0-L_0\), since \(\mu<15\). For both types \(5F_{\min}>a\). Equation~\eqref{eq:found} would therefore give a pair with both orders more probable than \(a\), contrary to hypothesis. This proves \eqref{eq:cross}.
+\end{proof}
+
+\section{Propagation to the end of the order}\label{sec:prop}
+Call window \(m\) the triple \(v_m,v_{m+1},v_{m+2}\), and abbreviate \(h(v_m)\) as \(h_m\). We retain one of two lower bounds at the position behind the current one:
+\begin{equation}\label{eq:back}
+ W(m):\qquad
+ \begin{cases}
+ d_m\ge M-2K-\delta_m+B(s_m) &\text{(first alternative), or}\\
+ d_m\ge M-K-\dmax &\text{(second alternative).}
+ \end{cases}
+\end{equation}
+If \(W(m)\) holds and \(v_m\parallel v_{m+1}\), then window \(m\) is D. Indeed,
+\(h_{m+2}-h_m\le2+M-d_m\), so one of the two upper bounds in \eqref{eq:branches} holds. This observation will be used with both alternatives.
+
+\begin{proof}[Proof of the Main Theorem]
+At index \(j\) our induction assertion is
+\begin{equation}\label{eq:induction}
+ \text{window \(j-1\) is D},\qquad W(j-1),\qquad e_j\ge M-K .
+\end{equation}
+Let \(i\) be the rightmost maximizer of \(d_i\). If \(v_i\strict v_{i+1}\), then \(h_{i+1}-h_i\ge1\), contradicting rightmostness. The first alternative of \(W(i)\) holds since \(B(s_i)\le K-k\). Consequently window \(i\) is D. By \eqref{eq:transfer},
+\[
+ e_{i+1}=d_i+h_{i+1}-h_i-1+p_i-p_{i+1}\ge M-K+B(s_{i+1}).
+\]
+This starts \eqref{eq:induction} at \(j=i+1\le n\).
+
+Assume \eqref{eq:induction}. Then \(d_j\ge M-K-\delta_j\), giving the first alternative of \(W(j)\) since \(B\le K\). Window \(j-1\) supplies \(v_j\parallel v_{j+1}\), so window \(j\) is D. Applying the transfer once more gives
+\[
+ d_{j+1}\ge M-K-\delta_j-K+B(s_{j+1})-p_j+p_{j+1}
+           =M-2K-\delta_{j+1}+B(s_{j+1}).
+\]
+This is the first alternative of \(W(j+1)\). The next first edge is again incomparable, so window \(j+1\) is D. If \(e_{j+2}\ge M-K\), we have proved \eqref{eq:induction} at \(j+2\).
+
+It remains to handle \(e_{j+2}<M-K\). Set \(\Delta_0=e_j-(M-K)\ge0\). Inversions across adjacent majority positions cancel from \(e_m\), leaving
+\[
+ e_m=\sum_{b\ge m+2}\PP(v_b<_L v_m)-\sum_{b\le m-2}\PP(v_m<_L v_b).
+\]
+Since \(v_j\strict v_{j+2}\), subtraction gives
+\begin{align*}
+ e_{j+2}-e_j
+ &=\sum_{b\ge j+4}\PP(v_j<_L v_b<_L v_{j+2})
+   +\sum_{b\le j-2}\PP(v_j<_L v_b<_L v_{j+2})\\
+ &\hspace{1em}-\PP(v_{j+3}<_L v_j)-\PP(v_{j+2}<_L v_{j-1})<-\Delta_0 .
+\end{align*}
+At least one of the last two probabilities is positive.
+
+\smallskip\noindent\emph{Excluding a past crossing.}
+Suppose \(u=\PP(v_{j+2}<_L v_{j-1})>0\). In the dual order take
+\((w_0,w_1,w_2,w_3)=(v_{j+2},v_{j+1},v_j,v_{j-1})\).
+Windows \(j-1,j\) give the required relations, and the positive minority event gives outer incomparability. Rank and majority index reflect about the same constant, so \(d\) changes sign. The incoming and outgoing edge probabilities exchange roles:
+\[
+ (p'_{-1},p'_0,p'_1,p'_2)=(p_{j+2},p_{j+1},p_j,p_{j-1}).
+\]
+It follows that \(e\) also changes sign, so \(e'_2-e'_0=e_{j+2}-e_j<-\Delta_0\) with the same \(\Delta_0\). In the rest of this paragraph \(D,Z\) are those of the \emph{dual} crossing. Its span is \(h_{j+2}-h_{j-1}\). By \eqref{eq:budget},
+\[
+ 2(\delta_j+\delta_{j+1})+\delta_{j-1}+\delta_{j+2}+\Delta_0+Z<D .
+\]
+Moreover \(d_{j+2}<M-K+\delta_{j+1}-\delta_{j+2}\).
+
+If \(W(j-1)\) holds by its first alternative, \(v_j\strict v_{j+2}\) places \(v_{j+2}\) strictly inside the reversed edge \(v_j<_L v_{j-1}\) on the past crossing event. Hence \(p_{j-1}s_{j-1}\ge u\), and \(s_{j-1}\ge u/a\). In particular
+\[
+ B(s_{j-1})\ge\lambda\min(u,U)=K-k-\lambda(U-u)_+ .
+\]
+Subtract the first lower bound for \(d_{j-1}\) from the upper bound for \(d_{j+2}\). The dual budget gives
+\[
+\begin{aligned}
+ h_{j+2}-h_{j-1}
+ &<3+k+\lambda(U-u)_++\delta_{j-1}+\delta_{j+1}-\delta_{j+2}\\
+ &<3+k+\lambda(U-u)_++D-Z ,
+\end{aligned}
+\]
+contradicting Type~I of \eqref{eq:cross}. If \(W(j-1)\) holds by the second alternative, the corresponding upper bound is \(3+\dmax+\delta_{j+1}-\delta_{j+2}<3+\dmax+D-Z\), contradicting Type~II. This rules out the past crossing in both cases.
+
+\smallskip\noindent\emph{Advancing across a future crossing.}
+Now \(u=\PP(v_{j+3}<_L v_j)>0\). Apply Theorem~\ref{thm:cross} directly to \(v_j,v_{j+1},v_{j+2},v_{j+3}\), using the D-windows \(j,j+1\). In what follows \(D,Z\) refer to this forward crossing. Type~I gives \(h_{j+3}-h_j-3>D-Z\) since \(k>0\). By \eqref{eq:budget} this exceeds \(\delta_j+\delta_{j+2}-\delta_{j-1}-\delta_{j+3}-\Delta_0\). Therefore
+\[
+ e_{j+3}-e_j=h_{j+3}-h_j-3+\delta_{j-1}+\delta_{j+3}-\delta_j-\delta_{j+2}
+ >-\Delta_0 .
+\]
+This restores \(e_{j+3}>M-K\).
+
+To recover the preceding window, use \(d_{j+3}\le M\) and \(d_j\ge M-K-\delta_j\). The forward span is at most \(3+K+\delta_j\). Since \(2\delta_j<D<4U\), it is less than \(3+K+2U<4\). With \(u<u_0<1/9\), Lemma~\ref{lem:continuous} again gives \(r<4\). Substitute \(u=U-D/4+w/2\) in \eqref{eq:fiberspan} and use \(L_*\ge0\):
+\[
+ \tfrac92-21U+\tfrac{21}4D+(5-r)w\le h_{j+3}-h_j\le3+K+\delta_j .
+\]
+Thus \((21/4)D-\delta_j\le L_f\), whence \(D-2\delta_j\le4L_f/21=\dmax\). Finally \eqref{eq:spanD} and \(2(3a-1+\tau)\le D\) give
+\[
+\begin{aligned}
+ d_{j+2}-d_j
+ &=2-3(p_j+p_{j+1})-2\tau+Z
+ \ge -D+3(\delta_j+\delta_{j+1})+Z,\\
+ d_{j+2}&\ge M-K-(D-2\delta_j)\ge M-K-\dmax .
+\end{aligned}
+\]
+This is the second alternative of \(W(j+2)\). Window \(j+1\) supplies \(v_{j+2}\parallel v_{j+3}\), so window \(j+2\) is D. We have proved \eqref{eq:induction} at \(j+3\).
+
+Each step increases \(j\) by two or three. Stop the first time \(j\ge n+1\). The last step started at \(j\le n\), and all indices it used lie in the stated padding. Window \(j-1\) would require \(v_{j-1}\parallel v_j\), whereas \(v_j\) lies in the appended chain and is above \(v_{j-1}\). This contradiction proves \(\delta(P)>a\). Taking \(a=28581/100000\) gives the theorem.
+\end{proof}
+
+\section{The finite rational comparisons}\label{sec:arith}
+The combinatorial injections, correlation inequalities and propagation above apply to arbitrarily large finite posets. The finite checks concern row lengths of diagrams and numerical inequalities in at most two real variables. We give their enclosures explicitly. The accompanying \texttt{verify.py} evaluates them with integers and rational numbers.
+
+\paragraph{Clipped diagrams and exponentials.}
+Write each diagram as four weakly decreasing row lengths from zero to four. For each of the 70 tuples \(d\), enumerate the dominated tuples \(b\). Write \(h_b\) for the number of nonzero rows. The integer formula is
+\[
+ 2\ell(d)=31-\sum_{\substack{b\subseteq d\\ b_1>0}}(11-2h_b-2b_1).
+\]
+Test \(\ell(d)\ge0\), the lower bound \(1\) when \(h_d<3\), and the two counts in \eqref{eq:heights}, including the zero tuple in the short class. For \(e<11/4\) and \(e^2<9\), use \(x=1,2\) in
+\[
+ e^x\le \sum_{j=0}^{20}\frac{x^j}{j!}
+       +\frac{x^{21}}{21!}\frac{1}{1-x/22}.
+\]
+Successive ratios after the first omitted term are at most \(x/22\).
+
+\paragraph{Scalar and crossing tests.}
+Evaluate \eqref{eq:parameters} at each of the two specified values of \(a\). In addition to the signs and identities stated there, check \(3+K+2U<4\), the two endpoint lines of \(\phi\) at \(0,s_*,1\), and the fork bound \(3-3a>A_{\rm cap}(0)\). For each crossing type the tests, in order, are
+\[
+\begin{gathered}
+ 3+E_0+\mu U+4U<4,\qquad L_0>0,\qquad 0\le\mu<15,\\
+ u_\ell>L_0,\qquad r_h<4,\qquad \beta_{\min}>0,\qquad
+ S_{\min}\ge\frac{2\lambda}{2\lambda+1},\qquad 5F_{\min}>a .
+\end{gathered}
+\]
+The margins in the last comparison illustrate the precision needed for the second type.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \multicolumn{2}{c}{\(5F_{\min}-a\)}\\
+\cmidrule(l){2-3}
+ \(a\) & Type I & Type II\\
+\midrule
+ \(1429/5000\) & \(720953/14290000\) & \(55142308/20087274375\)\\
+ \(28581/100000\) & \(274403113/5716200000\) & \(8478547/364390737500\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{One-dimensional enclosures.}
+For \(0\le l<h\le9/10\) put \(b_l=2-l\) and
+\[
+ f(l,h)=\sum_{m=2}^{21}\max\{0,\,1-ab_l^m,\,
+       \half-ab_l^{m-2}(3/2-l)\}-n_a(h).
+\]
+Each positive-tail bound increases weakly with its argument and \(n_a\) increases. Thus \(F(s)\ge f(l,h)\) on \([l,h]\cap[0,9/10)\). Use the 900 intervals with \(l=i/1000,\ h=(i+1)/1000,\ 0\le i<900\), taking their right endpoints for the enclosure even when working on \([l,h)\). In every interval require
+\[
+ f(l,h)\ge3/50,\qquad 3-4a+f(l,h)+a\,m(h)>A_{\rm cap}(l).
+\]
+When \(h\ge3/5\) also require \(f(l,h)\ge19/50\), and when \(h\ge1/3\) require \(2-4a+f(l,h)\ge1\). These are lower bounds since \(m(s)=\max(1-s,2-3s)\) and \(A_{\rm cap}(s)\) are nonincreasing. The point \(9/10\) belongs to the large-\(s\) proof. There the scalar checks are
+\[
+ 1-\tfrac{11}4a>0,\quad
+ \frac{11/4}{1-9/10}\ge4,\quad
+ \frac{1-(11/4)a}{1-9/10}-2+4a\ge1 .
+\]
+With \(F=1\) check \(2-4a+1\ge1,\ 3-4a+1>A_{\rm cap}(9/10)\). Also \(3/50\le19/50\le1\) and \(4-8a+3/50+19/50>A_{\rm cap}(0)\).
+
+\paragraph{The square in Case C.}
+Divide each side of \([0,3/5]^2\) into 16 equal intervals of length \(3/80\). For a closed cell \([l,h]\times[v,w]\), set
+\[
+\begin{aligned}
+ r_-&=a(l+v),\qquad r_+=a(h+w),\qquad
+ \psi(i,j)=\min\{i(1-i),j(1-j)\},\\
+ \chi_-&=a\bigl(\psi(l,h)+\psi(v,w)\bigr).
+\end{aligned}
+\]
+Concavity of \(s(1-s)\) gives \(\chi\ge\chi_-\) after the substitution \(p=q=a\). The five rows of \eqref{eq:five} give the respective cell bounds
+\[
+\begin{gathered}
+ 6-\tfrac{41}3a+\tfrac56r_-,\qquad
+ 6-\tfrac{38}3a-\tfrac23r_+,\qquad
+ 6-\tfrac{40}3a+\tfrac23a\max(l,v),\\
+ 6-12a-6a\min(h,w),\qquad 6-14a+(6r_-+\chi_-)/5 .
+\end{gathered}
+\]
+If \(V\) is their maximum, the exact test for the cell is
+\[
+ \max\{4-8a+f(l,h)+f(v,w),\ V-n_a(h)-n_a(w)\}>A_{\rm cap}(l).
+\]
+For each constant all \(16^2=256\) tests hold. Each comparison bounds its entire closed cell, including cells meeting an axis or the diagonal.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the quantitative problem studied here, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{Bri} G. Brightwell, \href{https://doi.org/10.1016/S0012-365X(98)00311-2}{Balanced pairs in partial orders}, \emph{Discrete Math.} \textbf{201} (1999), nos.~1--3, 25--52.
+\bibitem{BFT} G. R. Brightwell, S. Felsner and W. T. Trotter, \href{https://trotter.math.gatech.edu/papers/97.pdf}{Balancing pairs and the cross product conjecture}, \emph{Order} \textbf{12} (1995), no.~4, 327--349.
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre, \href{https://doi.org/10.1007/BF01651330}{Correlation inequalities on some partially ordered sets}, \emph{Comm. Math. Phys.} \textbf{22} (1971), no.~2, 89--103.
+\bibitem{Fred} M. L. Fredman, \href{https://doi.org/10.1016/0304-3975(76)90078-5}{How good is the information theory bound in sorting?}, \emph{Theoret. Comput. Sci.} \textbf{1} (1976), no.~4, 355--361.
+\bibitem{KL} J. Kahn and N. Linial, \href{https://doi.org/10.1007/BF01275670}{Balancing extensions via Brunn--Minkowski}, \emph{Combinatorica} \textbf{11} (1991), no.~4, 363--368.
+\bibitem{KS} J. Kahn and M. Saks, \href{https://doi.org/10.1007/BF00565647}{Balancing poset extensions}, \emph{Order} \textbf{1} (1984), no.~2, 113--126.
+\bibitem{Kis} S. S. Kislitsyn, \href{https://doi.org/10.1007/BF01111312}{A finite partially ordered set and its corresponding set of permutations}, \emph{Math. Notes} \textbf{4} (1968), no.~5, 798--801.
+\bibitem{Lin} N. Linial, \href{https://doi.org/10.1137/0213049}{The information-theoretic bound is good for merging}, \emph{SIAM J. Comput.} \textbf{13} (1984), no.~4, 795--801.
+\bibitem{Pre} A. Pr\'ekopa, \href{https://acta.hu/periodica.html?param_ertek=1194&paramtipus_ertek=publication&periodica=1973341}{On logarithmic concave measures and functions}, \emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), nos.~1--4, 335--343.
+\bibitem{Sta} R. P. Stanley, \href{https://doi.org/10.1007/BF02187680}{Two poset polytopes}, \emph{Discrete Comput. Geom.} \textbf{1} (1986), no.~1, 9--23.
+\end{thebibliography}
+\end{document}

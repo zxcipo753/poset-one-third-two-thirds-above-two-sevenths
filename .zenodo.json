@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "resource_type": {"id": "publication-preprint"},
+    "title": "A balance bound above 2/7 for finite posets",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {"scheme": "orcid", "identifier": "0009-0009-2486-2485"}
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {"scheme": "orcid", "identifier": "0009-0008-3096-1669"}
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "publication_date": "2026-12-10",
+    "version": "1.0.0",
+    "description": "<p>Every finite poset that is not a total order has a pair of elements for which both relative orders occur in more than 28581/100000 of its linear extensions. This gives a universal lower bound above 2/7 for the balance constant. The proof follows expected ranks along the majority order. Sorting the interval between two crossing elements produces fibers indexed by Young diagrams. Their height distribution and positive association on the ideals preceding a pivot give a comparison that occurs frequently in both orders.</p>",
+    "subjects": [
+      {"subject": "Finite posets"},
+      {"subject": "Linear extensions"},
+      {"subject": "Balance constant"},
+      {"subject": "1/3-2/3 conjecture"},
+      {"subject": "Order polytopes"},
+      {"subject": "Young diagrams"}
+    ],
+    "languages": [{"id": "eng"}],
+    "rights": [
+      {"id": "cc-by-4.0"},
+      {"id": "mit"}
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Exact finite inequalities for A balance bound above 2/7 for finite posets."""
+
+from fractions import Fraction as Q
+from functools import cache
+from itertools import combinations_with_replacement, product
+
+
+def exp_upper(x, degree=20):
+    """Bound the exponential series by replacing its tail with a geometric sum."""
+    x = Q(x)
+    assert 0 <= x < degree + 2
+    term = total = Q(1)
+    for j in range(1, degree + 1):
+        term *= x / j
+        total += term
+    return total + (term * x / (degree + 1)) / (1 - x / (degree + 2))
+
+
+def check_diagrams():
+    diagrams = [tuple(reversed(rows))
+                for rows in combinations_with_replacement(range(5), 4)]
+    assert len(diagrams) == 70
+    height = {d: sum(row > 0 for row in d) for d in diagrams}
+    for outer in diagrams:
+        members = [d for d in diagrams if all(x <= y for x, y in zip(d, outer))]
+        loss = Q(31, 2) - sum(Q(11, 2) - height[d] - d[0]
+                              for d in members if d[0] > 0)
+        tall = sum(height[d] >= 3 for d in members)
+        short = len(members) - tall
+        assert loss >= 0 and (height[outer] >= 3 or loss >= 1), outer
+        assert tall >= 5 * (1 - loss) and short >= 9 * (1 - loss), outer
+        if outer == (3, 2, 1, 0):
+            assert (loss, tall, short) == (0, 5, 9)
+    return len(diagrams)
+
+
+def check_crossing(a, offset, mu, lam, center, cutoff):
+    """Scalar comparisons in the last part of the crossing theorem."""
+    assert 3 + offset + mu * center + 4 * center < 4
+    budget = offset + 21 * center - Q(3, 2)
+    assert budget > 0 and 0 <= mu < 15
+    u_low = center - budget / (17 - mu)
+    assert u_low > budget
+    ratio_high = u_low / (u_low - budget)
+    assert ratio_high < 4
+    w_high = budget / (5 - ratio_high)
+    beta_low = u_low - w_high
+    assert beta_low > 0
+    witness_mass = 1 - (budget + cutoff - center) / beta_low
+    assert witness_mass >= 2 * lam / (2 * lam + 1) > 0
+    margin = 5 * (2 * center - cutoff - budget) - a
+    assert margin > 0
+    return margin
+
+
+def certify(a):
+    assert Q(2, 7) < a < Q(1, 3)
+    lam = a / (1 - 2 * a)
+    T = a * lam
+    K = 3 * a - 1 + T
+    U = (4 * a - 1) / 2
+    star = U / a
+    k = K - T * star
+    u0 = K / lam
+    assert k == 7 * a / 2 - 1 and u0 - U == k / lam
+    assert 0 < k < K < a and 0 < star < 1 and 0 < U < u0 < Q(1, 9)
+    forward_budget = K + 21 * U - Q(3, 2)
+    assert forward_budget > 0 and 3 + K + 2 * U < 4
+    dmax = 4 * forward_budget / 21
+
+    def rebate(s):
+        return T * min(s, star)
+
+    def neg(s):
+        return a * s**2 / (1 - s)
+
+    def cap(s):
+        return max(2 + 2 * K - rebate(s), 2 + K + dmax)
+
+    assert rebate(1) == K - k
+    assert T * star == T * (1 + 2 * star) / 3 - neg(Q(1, 3))
+    for s, t in product((Q(0), Q(1, 3)), (Q(0), star, Q(1))):
+        assert T * (s + t - s * t) - neg(s) >= rebate(t)
+    assert 3 - 3 * a > cap(0)
+
+    limit = Q(9, 10)
+    e_bound = Q(11, 4)
+    assert 1 - e_bound * a > 0 and e_bound / (1 - limit) >= 4
+    assert (1 - e_bound * a) / (1 - limit) - 2 + 4 * a >= 1
+    assert 2 - 4 * a + 1 >= 1
+    assert 3 - 4 * a + 1 > cap(limit)
+    basic, large, split = Q(3, 50), Q(19, 50), Q(3, 5)
+    assert basic <= large <= 1 and 4 - 8 * a + basic + large > cap(0)
+    print('  Scalars, D-window rebate, fork and large-s cutoff: PASS')
+
+    for name, offset, mu in [('I', k, lam), ('II', dmax, Q(0))]:
+        margin = check_crossing(a, offset, mu, lam, U, u0)
+        print(f'  Crossing {name}: PASS (5 F_min - a = {margin})')
+
+    @cache
+    def lower_f(lo, hi):
+        base = 2 - lo
+        positive = sum(max(Q(0), 1 - a * base**m,
+                           Q(1, 2) - a * base**(m - 2) * (Q(3, 2) - lo))
+                       for m in range(2, 22))
+        return positive - neg(hi)
+
+    intervals = [(Q(i, 1000), Q(i + 1, 1000)) for i in range(900)]
+    assert intervals[0][0] == 0 and intervals[-1][1] == limit
+    for lo, hi in intervals:
+        lower = lower_f(lo, hi)
+        assert lower >= basic, (lo, hi)
+        if hi >= split:
+            assert lower >= large, (lo, hi)
+        if hi >= Q(1, 3):
+            assert 2 - 4 * a + lower >= 1, (lo, hi)
+        mixed = 3 - 4 * a + lower + a * max(1 - hi, 2 - 3 * hi)
+        assert mixed > cap(lo), (lo, hi)
+    print(f'  Pair tails, rebate and mixed windows: {len(intervals)} intervals on [0,9/10): PASS')
+
+    def concave_lower(lo, hi):
+        return min(lo * (1 - lo), hi * (1 - hi))
+
+    step = Q(3, 80)
+    sides = [(i * step, (i + 1) * step) for i in range(16)]
+    assert sides[0][0] == 0 and sides[-1][1] == split
+    cells = 0
+    for (lo, hi), (v, w) in product(sides, repeat=2):
+        r_low, r_high = a * (lo + v), a * (hi + w)
+        conc = a * (concave_lower(lo, hi) + concave_lower(v, w))
+        linear = max(6 - 41 * a / 3 + 5 * r_low / 6,
+                     6 - 38 * a / 3 - 2 * r_high / 3,
+                     6 - 40 * a / 3 + 2 * a * max(lo, v) / 3,
+                     6 - 12 * a - 6 * a * min(hi, w),
+                     6 - 14 * a + (6 * r_low + conc) / 5)
+        pair = 4 - 8 * a + lower_f(lo, hi) + lower_f(v, w)
+        assert max(pair, linear - neg(hi) - neg(w)) > cap(lo), (lo, hi, v, w)
+        cells += 1
+    assert cells == 256
+    print(f'  Case C: {len(sides)} x {len(sides)} = {cells} cells, pair and five linear bounds: PASS')
+
+
+def main():
+    if not __debug__:
+        raise SystemExit('Run Python with assertions enabled (omit -O and -OO).')
+    print(f'Young diagrams: {check_diagrams()} shapes in the 4 x 4 square: PASS')
+    assert exp_upper(Q(1)) < Q(11, 4) and exp_upper(Q(2)) < 9
+    print('Exponential series: exp(1) < 11/4 and exp(2) < 9: PASS')
+    for a in (Q(1429, 5000), Q(28581, 100000)):
+        print(f'a = {a}')
+        certify(a)
+    print('PASS')
+
+
+if __name__ == '__main__':
+    main()
