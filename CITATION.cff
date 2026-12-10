@@ -15,6 +15,7 @@ contact:
     email: qianpeng@student.unimelb.edu.au
 version: "1.0.0"
 date-released: 2026-12-10
+repository-code: "https://github.com/zxcipo753/poset-one-third-two-thirds-above-two-sevenths"
 license:
   - CC-BY-4.0
   - MIT
