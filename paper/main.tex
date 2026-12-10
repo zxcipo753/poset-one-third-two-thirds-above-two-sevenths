@@ -31,7 +31,7 @@
 
 \title{A balance bound above \(2/7\) for finite posets}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 10, 2026}
+\date{December 11, 2026}
 
 \begin{document}
 \maketitle
@@ -740,8 +740,11 @@ If \(V\) is their maximum, the exact test for the cell is
 \]
 For each constant all \(16^2=256\) tests hold. Each comparison bounds its entire closed cell, including cells meeting an axis or the diagonal.
 
+\paragraph{Formal verification.}
+The accompanying Lean~4.35.0 development (\texttt{lean/}, 14 modules, 8,884 lines) formalizes both the computational certificates and the structural proof of Sections~1--7 with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}. All finite and continuous real-domain certificates---the 70 Young diagrams in the \(4\times 4\) square, the bounds \(\exp(1)<11/4\) and \(\exp(2)<9\), the 900 one-dimensional intervals lifted to all real \(s\in[0,9/10)\), the 256 Case~C squares lifted to all real \((s_1,s_2)\in[0,3/5]^2\) for both \(1429/5000\) and \(28581/100000\), the finite distributive-lattice FKG inequality, and the Section~\ref{sec:young} stable-sorting bijection---are proved unconditionally. The main theorems (\texttt{final\_\allowbreak main\_\allowbreak theorem\_\allowbreak 28581}, \texttt{final\_\allowbreak main\_\allowbreak theorem\_\allowbreak 1429}, and \texttt{final\_\allowbreak main\_\allowbreak theorem\_\allowbreak two\_\allowbreak sevenths}) formalize every combinatorial, algebraic, crossing, and propagation step of Sections~1--7 end-to-end, explicitly parameterized on a \texttt{Classical\allowbreak Order\allowbreak Polytope\allowbreak Facts} hypothesis bundle encapsulating the four classical 1973--1986 order-polytope inputs cited above (Lemmas~\ref{lem:end}, \ref{lem:pivot}(1), \ref{lem:continuous}, and Kahn--Saks log-concavity~\cite{KS}). All audited declarations depend solely on Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]} and pass independent multi-kernel replay via \texttt{leanchecker}, \texttt{leanchecker-\allowbreak paranoid}, \mbox{\texttt{leanchecker {-}{-}fresh}}, and the independent Rust kernel \texttt{nanoda\_bin} (21,229 declarations checked with zero errors).
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the quantitative problem studied here, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the quantitative problem studied here, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{11}
 \small

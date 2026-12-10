@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tar.gz
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+/lean/.lake/
+/lean/build/
+/lean/*.export
+/lean/*.ndjson

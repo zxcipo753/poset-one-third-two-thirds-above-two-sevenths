@@ -6,10 +6,16 @@ from functools import cache
 from itertools import combinations_with_replacement, product
 
 
+def require(cond, msg=""):
+    """Enforce a check unconditionally, including under Python -O/-OO."""
+    if not cond:
+        raise ValueError(f"Verification check failed: {msg}")
+
+
 def exp_upper(x, degree=20):
     """Bound the exponential series by replacing its tail with a geometric sum."""
     x = Q(x)
-    assert 0 <= x < degree + 2
+    require(0 <= x < degree + 2, ("exp_upper range", x, degree))
     term = total = Q(1)
     for j in range(1, degree + 1):
         term *= x / j
@@ -20,7 +26,7 @@ def exp_upper(x, degree=20):
 def check_diagrams():
     diagrams = [tuple(reversed(rows))
                 for rows in combinations_with_replacement(range(5), 4)]
-    assert len(diagrams) == 70
+    require(len(diagrams) == 70, ("diagram count", len(diagrams)))
     height = {d: sum(row > 0 for row in d) for d in diagrams}
     for outer in diagrams:
         members = [d for d in diagrams if all(x <= y for x, y in zip(d, outer))]
@@ -28,34 +34,34 @@ def check_diagrams():
                               for d in members if d[0] > 0)
         tall = sum(height[d] >= 3 for d in members)
         short = len(members) - tall
-        assert loss >= 0 and (height[outer] >= 3 or loss >= 1), outer
-        assert tall >= 5 * (1 - loss) and short >= 9 * (1 - loss), outer
+        require(loss >= 0 and (height[outer] >= 3 or loss >= 1), outer)
+        require(tall >= 5 * (1 - loss) and short >= 9 * (1 - loss), outer)
         if outer == (3, 2, 1, 0):
-            assert (loss, tall, short) == (0, 5, 9)
+            require((loss, tall, short) == (0, 5, 9), ("staircase", loss, tall, short))
     return len(diagrams)
 
 
 def check_crossing(a, offset, mu, lam, center, cutoff):
     """Scalar comparisons in the last part of the crossing theorem."""
-    assert 3 + offset + mu * center + 4 * center < 4
+    require(3 + offset + mu * center + 4 * center < 4, "crossing span < 4")
     budget = offset + 21 * center - Q(3, 2)
-    assert budget > 0 and 0 <= mu < 15
+    require(budget > 0 and 0 <= mu < 15, ("budget/mu", budget, mu))
     u_low = center - budget / (17 - mu)
-    assert u_low > budget
+    require(u_low > budget, ("u_low > budget", u_low, budget))
     ratio_high = u_low / (u_low - budget)
-    assert ratio_high < 4
+    require(ratio_high < 4, ("ratio_high < 4", ratio_high))
     w_high = budget / (5 - ratio_high)
     beta_low = u_low - w_high
-    assert beta_low > 0
+    require(beta_low > 0, ("beta_low > 0", beta_low))
     witness_mass = 1 - (budget + cutoff - center) / beta_low
-    assert witness_mass >= 2 * lam / (2 * lam + 1) > 0
+    require(witness_mass >= 2 * lam / (2 * lam + 1) > 0, ("witness_mass", witness_mass))
     margin = 5 * (2 * center - cutoff - budget) - a
-    assert margin > 0
+    require(margin > 0, ("margin > 0", margin))
     return margin
 
 
 def certify(a):
-    assert Q(2, 7) < a < Q(1, 3)
+    require(Q(2, 7) < a < Q(1, 3), ("a range", a))
     lam = a / (1 - 2 * a)
     T = a * lam
     K = 3 * a - 1 + T
@@ -63,10 +69,10 @@ def certify(a):
     star = U / a
     k = K - T * star
     u0 = K / lam
-    assert k == 7 * a / 2 - 1 and u0 - U == k / lam
-    assert 0 < k < K < a and 0 < star < 1 and 0 < U < u0 < Q(1, 9)
+    require(k == 7 * a / 2 - 1 and u0 - U == k / lam, ("k/u0", k, u0))
+    require(0 < k < K < a and 0 < star < 1 and 0 < U < u0 < Q(1, 9), "scalar ordering")
     forward_budget = K + 21 * U - Q(3, 2)
-    assert forward_budget > 0 and 3 + K + 2 * U < 4
+    require(forward_budget > 0 and 3 + K + 2 * U < 4, "forward budget")
     dmax = 4 * forward_budget / 21
 
     def rebate(s):
@@ -78,20 +84,20 @@ def certify(a):
     def cap(s):
         return max(2 + 2 * K - rebate(s), 2 + K + dmax)
 
-    assert rebate(1) == K - k
-    assert T * star == T * (1 + 2 * star) / 3 - neg(Q(1, 3))
+    require(rebate(1) == K - k, "rebate(1)")
+    require(T * star == T * (1 + 2 * star) / 3 - neg(Q(1, 3)), "rebate meeting")
     for s, t in product((Q(0), Q(1, 3)), (Q(0), star, Q(1))):
-        assert T * (s + t - s * t) - neg(s) >= rebate(t)
-    assert 3 - 3 * a > cap(0)
+        require(T * (s + t - s * t) - neg(s) >= rebate(t), ("rebate endpoint", s, t))
+    require(3 - 3 * a > cap(0), "fork")
 
     limit = Q(9, 10)
     e_bound = Q(11, 4)
-    assert 1 - e_bound * a > 0 and e_bound / (1 - limit) >= 4
-    assert (1 - e_bound * a) / (1 - limit) - 2 + 4 * a >= 1
-    assert 2 - 4 * a + 1 >= 1
-    assert 3 - 4 * a + 1 > cap(limit)
+    require(1 - e_bound * a > 0 and e_bound / (1 - limit) >= 4, "exp limit")
+    require((1 - e_bound * a) / (1 - limit) - 2 + 4 * a >= 1, "limit tail")
+    require(2 - 4 * a + 1 >= 1, "limit span")
+    require(3 - 4 * a + 1 > cap(limit), "limit cap")
     basic, large, split = Q(3, 50), Q(19, 50), Q(3, 5)
-    assert basic <= large <= 1 and 4 - 8 * a + basic + large > cap(0)
+    require(basic <= large <= 1 and 4 - 8 * a + basic + large > cap(0), "large pair")
     print('  Scalars, D-window rebate, fork and large-s cutoff: PASS')
 
     for name, offset, mu in [('I', k, lam), ('II', dmax, Q(0))]:
@@ -107,16 +113,16 @@ def certify(a):
         return positive - neg(hi)
 
     intervals = [(Q(i, 1000), Q(i + 1, 1000)) for i in range(900)]
-    assert intervals[0][0] == 0 and intervals[-1][1] == limit
+    require(intervals[0][0] == 0 and intervals[-1][1] == limit, "interval endpoints")
     for lo, hi in intervals:
         lower = lower_f(lo, hi)
-        assert lower >= basic, (lo, hi)
+        require(lower >= basic, (lo, hi))
         if hi >= split:
-            assert lower >= large, (lo, hi)
+            require(lower >= large, (lo, hi))
         if hi >= Q(1, 3):
-            assert 2 - 4 * a + lower >= 1, (lo, hi)
+            require(2 - 4 * a + lower >= 1, (lo, hi))
         mixed = 3 - 4 * a + lower + a * max(1 - hi, 2 - 3 * hi)
-        assert mixed > cap(lo), (lo, hi)
+        require(mixed > cap(lo), (lo, hi))
     print(f'  Pair tails, rebate and mixed windows: {len(intervals)} intervals on [0,9/10): PASS')
 
     def concave_lower(lo, hi):
@@ -124,7 +130,7 @@ def certify(a):
 
     step = Q(3, 80)
     sides = [(i * step, (i + 1) * step) for i in range(16)]
-    assert sides[0][0] == 0 and sides[-1][1] == split
+    require(sides[0][0] == 0 and sides[-1][1] == split, "side endpoints")
     cells = 0
     for (lo, hi), (v, w) in product(sides, repeat=2):
         r_low, r_high = a * (lo + v), a * (hi + w)
@@ -135,17 +141,15 @@ def certify(a):
                      6 - 12 * a - 6 * a * min(hi, w),
                      6 - 14 * a + (6 * r_low + conc) / 5)
         pair = 4 - 8 * a + lower_f(lo, hi) + lower_f(v, w)
-        assert max(pair, linear - neg(hi) - neg(w)) > cap(lo), (lo, hi, v, w)
+        require(max(pair, linear - neg(hi) - neg(w)) > cap(lo), (lo, hi, v, w))
         cells += 1
-    assert cells == 256
+    require(cells == 256, ("cells", cells))
     print(f'  Case C: {len(sides)} x {len(sides)} = {cells} cells, pair and five linear bounds: PASS')
 
 
 def main():
-    if not __debug__:
-        raise SystemExit('Run Python with assertions enabled (omit -O and -OO).')
     print(f'Young diagrams: {check_diagrams()} shapes in the 4 x 4 square: PASS')
-    assert exp_upper(Q(1)) < Q(11, 4) and exp_upper(Q(2)) < 9
+    require(exp_upper(Q(1)) < Q(11, 4) and exp_upper(Q(2)) < 9, "exp bounds")
     print('Exponential series: exp(1) < 11/4 and exp(2) < 9: PASS')
     for a in (Q(1429, 5000), Q(28581, 100000)):
         print(f'a = {a}')

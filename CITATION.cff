@@ -13,8 +13,8 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-version: "1.0.0"
-date-released: 2026-12-10
+version: "1.1.0"
+date-released: 2026-12-11
 repository-code: "https://github.com/zxcipo753/poset-one-third-two-thirds-above-two-sevenths"
 license:
   - CC-BY-4.0
@@ -32,4 +32,4 @@ preferred-citation:
   authors: *authors
   year: 2026
   month: 12
-  notes: "Preprint, December 10, 2026."
+  notes: "Preprint, December 11, 2026."
