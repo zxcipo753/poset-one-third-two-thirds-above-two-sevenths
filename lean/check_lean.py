@@ -3,10 +3,10 @@
 
 Checks source hygiene (zero `sorry`, `admit`, custom `axiom`, `native_decide`, `sorryAx`,
 `unsafe`, or `@[implemented_by]`/`@[extern]`), runs `LEAN_NUM_THREADS=1 lake --wfail build PosetBalance`,
-verifies `#print axioms` for every certificate, main theorem, and `rfl` spec-gate lock,
-exports the closed proof terms via `leanexport`, audits the NDJSON export closure, and replays
-it independently through `leanchecker`, `leanchecker-paranoid`, optional `leanchecker --fresh`,
-and `nanoda_bin`.
+verifies `#print axioms` for every certificate, discharged classical order-polytope theorem,
+unconditional zero-hypothesis main theorem, and `rfl` spec-gate lock, exports the closed proof
+terms via `leanexport`, audits the NDJSON export closure, and replays it independently through
+`leanchecker`, `leanchecker-paranoid`, optional `leanchecker --fresh`, and `nanoda_bin`.
 """
 
 from __future__ import annotations
@@ -28,24 +28,35 @@ ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 MAIN_MODULE = "PosetBalance.Audit"
 EXPORT_TARGETS = (
     "PosetBalance.Audit.verified_bundle",
+    "PosetBalance.Audit.verified_unconditional_bundle",
     "PosetBalance.final_diagrams70",
     "PosetBalance.final_expBounds",
     "PosetBalance.final_numericCert_1429",
     "PosetBalance.final_numericCert_28581",
     "PosetBalance.final_finset_fkg",
+    "PosetBalance.final_classical_order_polytope_facts",
     "PosetBalance.final_main_theorem_28581",
     "PosetBalance.final_main_theorem_1429",
     "PosetBalance.final_main_theorem_two_sevenths",
+    "PosetBalance.final_unconditional_28581",
+    "PosetBalance.final_unconditional_1429",
+    "PosetBalance.final_unconditional_two_sevenths",
     "PosetBalance.Audit.lock_diagrams70",
     "PosetBalance.Audit.lock_expBounds",
     "PosetBalance.Audit.lock_numericCert_1429",
     "PosetBalance.Audit.lock_numericCert_28581",
     "PosetBalance.Audit.lock_finset_fkg",
+    "PosetBalance.Audit.lock_classical_order_polytope_facts",
     "PosetBalance.Audit.lock_main_theorem_28581",
     "PosetBalance.Audit.lock_main_theorem_1429",
     "PosetBalance.Audit.lock_main_theorem_two_sevenths",
+    "PosetBalance.Audit.lock_unconditional_28581",
+    "PosetBalance.Audit.lock_unconditional_1429",
+    "PosetBalance.Audit.lock_unconditional_two_sevenths",
     "PosetBalance.Audit.lock_main_28581_unfolded",
     "PosetBalance.Audit.lock_main_two_sevenths_unfolded",
+    "PosetBalance.Audit.lock_unconditional_28581_unfolded",
+    "PosetBalance.Audit.lock_unconditional_two_sevenths_unfolded",
 )
 AXIOM_CHECK_TARGETS = EXPORT_TARGETS
 FORBIDDEN_PATTERN = re.compile(

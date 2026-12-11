@@ -28,15 +28,16 @@
     ],
     "publisher": "Zenodo",
     "publication_date": "2026-12-11",
-    "version": "1.1.0",
-    "description": "<p>Every finite poset that is not a total order has a pair of elements for which both relative orders occur in more than 28581/100000 of its linear extensions. This gives an unconditional universal lower bound strictly above 2/7 for the balance constant in the 1/3-2/3 conjecture. The proof follows expected ranks along the majority order, sorts reversals across three positions into fibers indexed by Young diagrams, and combines their height distribution with positive association on ideals preceding a contracted block.</p>",
+    "version": "2.0.0",
+    "description": "<p>Every finite poset that is not a total order has a pair of elements for which both relative orders occur in more than 28581/100000 of its linear extensions, giving an unconditional universal lower bound strictly above 2/7 for the balance constant in the 1/3-2/3 conjecture. The proof follows expected ranks along the majority order, sorts reversals across three positions into fibers indexed by Young diagrams, and combines their height distribution with positive association on ideals preceding a contracted block.</p><p>We also present self-contained, elementary, measure-free proofs of all four classical order-polytope inputs used in the argument: an adjacent-swap injection for ideal endpoint probabilities, a discrete grid-FKG proof of ideal last-element monotonicity, a rounded-midpoint difference-constraint grid limit and hyperbolic-signature chamber-polynomial proof of Kahn-Saks log-concavity via constant-kernel inertia invariance, and a difference-graph midpoint and Bernstein-tail proof of the order-polytope rank-gap inequality.</p>",
     "subjects": [
       {"subject": "Finite posets"},
       {"subject": "Linear extensions"},
       {"subject": "Balance constant"},
       {"subject": "1/3-2/3 conjecture"},
       {"subject": "Order polytopes"},
-      {"subject": "Young diagrams"}
+      {"subject": "Young diagrams"},
+      {"subject": "Hyperbolic polynomials"}
     ],
     "languages": [{"id": "eng"}],
     "rights": [

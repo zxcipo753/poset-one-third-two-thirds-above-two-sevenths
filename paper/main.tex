@@ -24,6 +24,7 @@
 \newcommand{\half}{\tfrac12}
 \newcommand{\strict}{\mathrel{\prec}}
 \raggedbottom
+\setlength{\emergencystretch}{1.5em}
 \clubpenalty=10000
 \widowpenalty=10000
 \setlength{\parindent}{1.2em}
@@ -37,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-Every finite poset that is not a chain has two elements for which each relative order occurs in more than \(28581/100000\) of its linear extensions. The bound exceeds \(2/7\). The proof follows expected ranks along the majority order. When a reversal across three positions interrupts the propagation, we sort the intervening word into two runs. The resulting fibers are indexed by Young diagrams. Their height distribution, combined with positive association on ideals preceding a fixed element, identifies a single pair that occurs often in both orders.
+Every finite poset that is not a chain has two elements for which each relative order occurs in more than \(28581/100000\) of its linear extensions. The bound exceeds \(2/7\). The proof follows expected ranks along the majority order. When a reversal across three positions interrupts the propagation, we sort the intervening word into two runs. The resulting fibers are indexed by Young diagrams. Their height distribution, combined with positive association on ideals preceding a fixed element, identifies a single pair that occurs often in both orders. Self-contained, measure-free proofs of all four order-polytope inputs use grid limits for difference constraints and the hyperbolic signature of mixed chamber Hessians, completing a Lean~4 formalization with no external hypotheses.
 \end{abstract}
 
 \section*{Introduction}
@@ -741,7 +742,80 @@ If \(V\) is their maximum, the exact test for the cell is
 For each constant all \(16^2=256\) tests hold. Each comparison bounds its entire closed cell, including cells meeting an axis or the diagonal.
 
 \paragraph{Formal verification.}
-The accompanying Lean~4.35.0 development (\texttt{lean/}, 14 modules, 8,884 lines) formalizes both the computational certificates and the structural proof of Sections~1--7 with zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}. All finite and continuous real-domain certificates---the 70 Young diagrams in the \(4\times 4\) square, the bounds \(\exp(1)<11/4\) and \(\exp(2)<9\), the 900 one-dimensional intervals lifted to all real \(s\in[0,9/10)\), the 256 Case~C squares lifted to all real \((s_1,s_2)\in[0,3/5]^2\) for both \(1429/5000\) and \(28581/100000\), the finite distributive-lattice FKG inequality, and the Section~\ref{sec:young} stable-sorting bijection---are proved unconditionally. The main theorems (\texttt{final\_\allowbreak main\_\allowbreak theorem\_\allowbreak 28581}, \texttt{final\_\allowbreak main\_\allowbreak theorem\_\allowbreak 1429}, and \texttt{final\_\allowbreak main\_\allowbreak theorem\_\allowbreak two\_\allowbreak sevenths}) formalize every combinatorial, algebraic, crossing, and propagation step of Sections~1--7 end-to-end, explicitly parameterized on a \texttt{Classical\allowbreak Order\allowbreak Polytope\allowbreak Facts} hypothesis bundle encapsulating the four classical 1973--1986 order-polytope inputs cited above (Lemmas~\ref{lem:end}, \ref{lem:pivot}(1), \ref{lem:continuous}, and Kahn--Saks log-concavity~\cite{KS}). All audited declarations depend solely on Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]} and pass independent multi-kernel replay via \texttt{leanchecker}, \texttt{leanchecker-\allowbreak paranoid}, \mbox{\texttt{leanchecker {-}{-}fresh}}, and the independent Rust kernel \texttt{nanoda\_bin} (21,229 declarations checked with zero errors).
+The development in \texttt{lean/} comprises 24 modules and \(20{,}865\) lines of Lean~4.35.0, with no \texttt{sorry}, \texttt{admit}, custom axioms, \texttt{native\_\allowbreak decide}, or \texttt{Measure\allowbreak Theory} imports. The proofs in Appendix~\ref{app:elementary} discharge all four fields of \texttt{Classical\allowbreak Order\allowbreak Polytope\allowbreak Facts}, namely \texttt{ideal\_\allowbreak endpoints}, \texttt{ideal\_\allowbreak last\_\allowbreak mono}, \texttt{kahn\_\allowbreak saks\_\allowbreak log\_\allowbreak concave}, and \texttt{order\_\allowbreak polytope\_\allowbreak gap\_\allowbreak bound}. The resulting theorems \texttt{final\_\allowbreak unconditional\_\allowbreak 28581}, \texttt{final\_\allowbreak unconditional\_\allowbreak 1429}, and \texttt{final\_\allowbreak unconditional\_\allowbreak two\_\allowbreak sevenths} state the three bounds for finite non-total orders without auxiliary hypotheses. In \texttt{Poset\allowbreak Balance.\allowbreak Audit}, the identities \texttt{lock\_\allowbreak unconditional\_\allowbreak 28581\_\allowbreak unfolded} and \texttt{lock\_\allowbreak unconditional\_\allowbreak two\_\allowbreak sevenths\_\allowbreak unfolded} identify by \texttt{rfl} the corresponding instances of \texttt{Balance\allowbreak Bound\allowbreak Stmt} from \texttt{Spec\allowbreak Gate.\allowbreak lean} with the fully quantified inequalities. The audited declarations depend only on \texttt{propext}, \texttt{Classical.\allowbreak choice}, and \texttt{Quot.\allowbreak sound}. Kernel replay succeeded with \texttt{leanchecker}, \texttt{leanchecker-\allowbreak paranoid}, \texttt{leanchecker {-}{-}fresh}, and the independent Rust kernel \texttt{nanoda\_\allowbreak bin}. The export contains \(42{,}772\) declarations, and the Rust kernel checked \(44{,}629\) without error.
+
+\appendix
+\section{Elementary measure-free proofs of the order-polytope inputs}\label{app:elementary}
+
+\paragraph{Ideal endpoints and last entries.}
+Let \(c_i\) count extensions of \(R\) whose \(i\)th entry belongs to an ideal \(I\). In an adjacent pair outside \(I\) then inside \(I\), ideality rules out a forward comparability and the extension order rules out a backward one. Swapping injects the extensions with this pattern into those with the opposite pattern. Pairs with both entries in \(I\) contribute equally, so \(c_i\ge c_{i+1}\). For \(n=|R|\ge1\) the average is \(|I|E(R)/n\), between \(c_n\) and \(c_1\). This proves Lemma~\ref{lem:end}.
+
+Write \(\lambda_S(t)\) for the probability that \(t\) is last in a uniform extension of \(S\). Given \(t\in I\subsetneq I'=S\), peel a maximal \(u\in S\setminus I\), also maximal in \(S\) by ideality. If \(t\) is not maximal in \(S\), then \(\lambda_S(t)=0\). Otherwise \(t,u\) are incomparable maxima. Put \(J=S\setminus\{t,u\}\), \(j=|J|\), and write \(J+s\) for the induced order after adjoining \(s\). Isotone maps \(f:J\to\{0,\ldots,N\}\) correspond to down-sets \(\{(i,k):k<f(i)\}\) in \(J^{\mathrm{op}}\times\{0,\ldots,N-1\}\). The number of choices on adjoining \(s\in\{t,u\}\) is
+\(g_s(f)=N+1-\max(\{0\}\cup\{f(i):i\strict s\})\).
+Both counts are antitone, and their product counts simultaneous choices.
+
+Uniform down-sets are positively associated. Indeed, split at a maximal point \(w\). Each conditional class is a down-set lattice on fewer points after forced memberships are removed. In the class omitting \(w\), conditioning on containing its predecessors can only increase the mean of an increasing function, by induction. Adjoining \(w\) gives the other class and can only increase that mean further. Thus the conditional covariances and the covariance of the conditional means are nonnegative. Applying this finite FKG inequality to \(-g_t,-g_u\) gives \((\sum g_t)(\sum g_u)\le(\sum 1)(\sum g_tg_u)\). On a \(q\)-element order \(R\), distinct labels give \(E(R)\binom{N+1}{q}\) isotone maps, and weak lists along extensions cover all maps in \(E(R)\binom{N+q}{q}\) choices. The count divided by \(N^q\) tends to \(E(R)/q!\). Hence
+\[
+ \frac{E(J+t)E(J+u)}{((j+1)!)^2}
+ \le \frac{E(J)E(J+t+u)}{j!\,(j+2)!}.
+\]
+Deleting a maximal last entry gives \(|S|\lambda_S(t)\le (|S|-1)\lambda_{S\setminus\{u\}}(t)\). Iteration gives \(|I'|\lambda_{I'}(t)\le |I|\lambda_I(t)\), as in Lemma~\ref{lem:pivot}(1).
+
+\paragraph{Rounded midpoints and grid limits.}
+Let \(f,g,H\) be nonnegative and finitely supported on \(\mathbb Z^d\). Suppose \(H(c)^2\ge f(a)g(b)\) for every independent choice of floor or ceiling in the coordinates of \(c=(a+b)/2\) rounded to the grid. Then \((\sum H)^2\ge(\sum f)(\sum g)\). In dimension one, \(U+\min W\) and \(\max U+W\) give \(|U+W|\ge |U|+|W|-1\) for finite nonempty \(U,W\). If \(D\) contains both roundings of all half-sums, at most \(|D|\) sums are even and at most \(|D|-1\) are odd, since an odd sum requires consecutive members of \(D\). Thus \(2|D|\ge |U|+|W|\). Normalize the nonzero inputs by their maxima and \(H\) by the geometric mean of those maxima. Apply the set inequality to the superlevel sets at \(0<s\le1\). Weighting by successive level lengths and applying AM--GM proves the assertion. Applying the one-dimensional result on fibers gives the same hypothesis for the fiber sums, proving the product case by induction.
+
+Let \(G\) be a strongly connected directed multigraph with anchor \(o\), \(d=|V|-1\), and \(D_ez=z_j-z_i\) for \(e:i\to j\). Put
+\(Q_N(h)=N^{-d}\#\{z\in\mathbb Z^V:z_o=0,\ Dz\le Nh\}\).
+For \(\|h\|_\infty\le B\), paths to and from \(o\) give \(\|z\|_\infty\le NdB\). Group the \(NL\)-grid by \(k=\lfloor z/L\rfloor\). A block of \(L^d\) points agrees with its coarse indicator unless \(\|k\|_\infty\le NdB+1\) and \(|D_ek-Nh_e|\le1\) for some nonloop \(e\). Fixing all but one free endpoint coordinate leaves at most three choices, hence \(O_{G,B}(N^{d-1})\) exceptional blocks for \(d\ge1\). Comparison through the common refinement \(NM\) gives a limit \(W_G(h)\) with uniform error \(Q_N(h)-W_G(h)=O_{G,B}(1/N)\). In dimension zero the count is constant in \(N\). Changing \(h\) to \(h'\) thickens the slabs by \(N\|h-h'\|_\infty\), giving continuity whenever the loop inequalities retain their truth values. Rational rescaling and potential translation on common denominator grids, followed by continuity, give \(W_G(\lambda h+Dq)=\lambda^dW_G(h)\) for \(\lambda>0\) and \(q_o=0\). Independent rounding costs at most \(1/N\) in a nonloop difference and preserves every loop constraint. The indicator form of the midpoint inequality and the slab estimate therefore give
+\begin{equation}\label{eq:elementary-grid-midpoint}
+ W_G\bigl((h+k)/2\bigr)^2\ge W_G(h)W_G(k).
+\end{equation}
+
+\paragraph{Chamber polynomials and their signature.}
+Cut parameter space by the vanishing of signed sums around simple undirected circuits, including loops and parallel-edge pairs. On a chamber \(C\), a negative directed circuit makes the system infeasible. Otherwise every directed circuit is positive. Subtract a sufficiently small common constant from the bounds and take shortest-path distances from \(o\). These give a strict solution for the original bounds, and a box about it gives \(W_G>0\).
+
+For a nonloop \(e:i\to j\), merge \(j\) into \(i\), delete \(e\), and put \((F_eh)_f=h_f-h_eD_f\ind_{\{j\}}\) for \(f\ne e\). A contracted circuit lifts by inserting \(e\) when its incidences at the merged vertex have different origins. Its signed sum at \(F_eh\) is the lifted sum at \(h\), so \(F_eC\) lies in one chamber \(C_e\). On the integer layer \(D_ez=k\), subtract \(k\ind_{\{j\}}\), merge the equal coordinates, and reanchor. This is a bijection onto the contracted grid. Writing \(h(t)\) for \(h\) with entry \(e\) replaced by \(t\), increasing \(h_e\) by \(s>0\) within \(C\) adds \(N^{-1}Q_N^{G/e}(F_eh(k/N))\) for each integer \(Nh_e<k\le N(h_e+s)\). By the uniform estimate this sum tends to the integral of the contracted grid limit over the interval. Start with the constant \(1\) in feasible dimension zero and \(0\) on infeasible chambers. Induction gives the continuous partials \(\partial_eW_G=p_{C_e}\circ F_e\), with zero partial on loops. Euler's identity \(dW_G(h)=\sum_e h_e\partial_eW_G(h)\) now gives a homogeneous polynomial \(p_C=W_G\) on \(C\) of degree \(d\), with \(\partial_ep_C=p_{C_e}\circ F_e\) on nonloops.
+
+Put \(T_C(v_1,\ldots,v_d)=\partial_{v_1}\cdots\partial_{v_d}p_C\), and let \(b_e\) be the \(e\)th coordinate vector. A slot \(b_e\) gives \(T_{C_e}\) on the remaining arguments after applying \(F_e\) to each, with value zero on loops. Potential directions vanish in every slot by translation invariance. On a feasible chamber, \(T_C(v_1,\ldots,v_d)>0\) for \(v_i\in C\). Indeed, subtracting a strict feasible potential difference makes all entries of \(v_1\) positive. When \(d>0\) at least one contraction is feasible, since a ray from a strict solution first meets a nonloop bound of the bounded system. Expansion of \(v_1\) in the \(b_e\) gives strict positivity by induction.
+
+At \(h\in C\), the quadratic term of \eqref{eq:elementary-grid-midpoint} at \(h\pm tz\) makes \(\nabla^2p_C(h)\) nonpositive on \(\ker dp_C(h)\). Thus the unmixed form \(T_C(\cdot,\cdot,h^{[d-2]})=(d-2)!\nabla^2p_C(h)\) has positive index at most one, where brackets denote repetitions. This starts induction at \(d=2\). For \(d\ge3\) fix \(\mathbf w=(v_4,\ldots,v_d)\) in \(C^{d-3}\). Write \(M_v=(T_C(b_e,b_f,v,\mathbf w))_{e,f}\) and \(H_e=T_C(b_e,\cdot,\cdot,\mathbf w)\). Symmetry gives
+\[
+ M_v=\sum_e v_e H_e,\qquad M_v(b_e,z)=H_e(v,z).
+\]
+Each nonzero \(H_e\) is a pullback from a feasible contraction, so it has positive index at most one by induction and \(H_e(v,v)>0\) for \(v\in C\). Translate \(v\) to positive coordinates. If \(z\in\ker M_v\), then \(H_e(v,z)=0\), hence \(H_e(z,z)\le0\). Their positively weighted sum is zero, so each vanishes. On the \(H_e\)-orthogonal hyperplane to \(v\), polarization of the nonpositive restriction shows that \(z\) annihilates the hyperplane. It also annihilates \(v\). The sum identity gives the converse, proving \(\ker M_v=\bigcap_e\ker H_e\), independently of \(v\). On a fixed complement the form stays nondegenerate, so its inertia is constant along every segment in \(C\). Replacing the chamber directions in turn by \(h\) proves the mixed index bound.
+
+\paragraph{Rank gaps.}
+Let \(N_j\) count extensions with \(\rk_L(y)-\rk_L(x)=j>0\), and put \(n=|P|\). We may assume some extension puts \(x\) before \(y\). Impose \(0\le z_i\le a+b\) and \(z_i\le z_j\) for \(i\strict j\), then substitute \(z_y=z_x+a\). The resulting graph on \(\{o\}\cup(P\setminus\{y\})\) has \(d=n-1\) and bounds \(h(a,b)=aU+bV\). Each simple signed circuit has sum \(k(a+b)+la\) with \(k,l\in\{-1,0,1\}\). All upper-bound edges leave \(o\), which the circuit visits at most once, and the shifts by \(a\) cancel except for a possible mismatch at the merged vertex. Each sum thus has constant sign or vanishes throughout \(a,b>0\). A sufficiently small generic coordinatewise increase \(g\) of \(h(1,1)\) selects one chamber \(C\) with \(h(a,b)+\varepsilon g\in C\) for \(a,b\ge0\) and \(\varepsilon>0\). Strictly increasing heights along an extension, with \(z_x=1/2\) and \(z_y=3/2\), witness feasibility at \(h(1,1)\). Continuity gives \(W_G(h(a,b))=p_C(aU+bV)\) for \(a,b>0\).
+
+Take positive integral \(a,b\). In grid units, the \(j-1\) entries between \(x,y\), measured from \(x\), form a weak list in \([0,Na]\). The entries through \(x\), followed by those after \(y\) lowered by \(Na\), form an independent weak list of length \(n-j\) in \([0,Nb]\). These lists recover the assignment. Sorting covers the grid, and overlaps lie on tie hyperplanes with \(O(N^{d-1})\) points. Counting the two lists gives, first on positive integers and hence polynomially,
+\[
+ p_C(aU+bV)=\sum_{j=1}^{n-1}
+ N_j\,\frac{a^{j-1}b^{n-j}}{(j-1)!\,(n-j)!}.
+\]
+Thus \(T_C(U^{[k]},V^{[d-k]})=N_{k+1}\), with \(N_0=N_n=0\). For \(k=m-1\) between \(1\) and \(d-1\), put \(s=U+\varepsilon g\), \(t=V+\varepsilon g\), and fix \(k-1\) slots at \(s\) and \(d-k-1\) at \(t\). The remaining form \(M\) has \(M(t,t)>0\) and is nonpositive on \(t^{\perp_M}\), giving \(M(s,t)^2\ge M(s,s)M(t,t)\). Letting \(\varepsilon\downarrow0\) gives \(N_{m-1}N_{m+1}\le N_m^2\), the Kahn--Saks gap inequality~\cite{KS}.
+
+\paragraph{The cut distribution.}
+For Lemma~\ref{lem:continuous}, put \(m=|P|\) and add the edge \(x\to y\) of bound \(v\) to the unit-box graph of \(\opoly(P)\). Let \(A(v)\) be its grid limit divided by the uncut limit \(E(P)/m!\). Equation~\eqref{eq:elementary-grid-midpoint} and continuity give log-concavity of \(A\) by dyadic subdivision. Write \(p_j,q_j\) for the probabilities of rank gaps \(+j,-j\), respectively, and \(u=\sum_jq_j\). For \(x\parallel y\), swapping adjacent entries gives \(p_1=q_1=\beta>0\). Indeed, one may place \(x,y\) immediately after the ideal of their strict predecessors.
+
+On each extension a strict list from \(\{1,\ldots,N\}\) has \(m+1\) vacant spacings forming a uniform weak composition of \(N-m\). A difference across \(j\) positions equals \(j\) plus \(j\) spacings, so by permutation of spacings it has the law of the \(j\)th entry. Counting the selected labels at most \(\lfloor Ns\rfloor\) gives its limiting distribution function \(G_j(s)=\sum_{i=j}^m B_i^m(s)\), where \(B_i^m(s)=\binom mi s^i(1-s)^{m-i}\). Ties, zero coordinates, and equality at a specified difference each cost \(O(N^{m-1})\) points. Consequently, for \(0\le s\le1\),
+\[
+ A(s)=u+\sum_jp_jG_j(s),\qquad
+ A(-s)=\sum_jq_j\bigl(1-G_j(s)\bigr).
+\]
+In particular \(A(0)=u\), \(A(1)=1\), and \(A'(0)=m\beta\) from both sides, since only \(G_1\) has nonzero derivative at zero. Put \(r=u/\beta\) and \(c=m/r\). The tangent to \(\log A\) at zero gives \(A(v)\le ue^{cv}\). At \(v=1\) this gives \(0<v_*=\log(1/u)/c\le1\).
+
+Differentiating the Bernstein terms telescopes to
+\(\bigl(\sum_{\ell=i+1}^{m+1}B_\ell^{m+1}\bigr)'=(m+1)B_i^m\).
+Evaluation at the endpoints gives \(\int_0^1(1-G_j(s))\,ds=j/(m+1)\). Since \(h(y)-h(x)=\sum_j j(p_j-q_j)\), splitting the elementary integral at \(v_*\) yields
+\[
+\begin{aligned}
+ \frac{h(y)-h(x)}{m+1}
+ &=\int_0^1\bigl(1-A(s)-A(-s)\bigr)\,ds\\
+ &\ge v_*-\int_{-1}^{v_*}ue^{cs}\,ds\\
+ &=\frac{\log(1/u)-1+ue^{-c}}{c}
+ \ge \frac{r}{m}\bigl(\log(1/u)-1\bigr).
+\end{aligned}
+\]
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the quantitative problem studied here, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
